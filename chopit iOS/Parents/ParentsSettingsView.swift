@@ -108,6 +108,8 @@ struct ParentsSettingsView: View {
             ForEach(PrivacyText.points, id: \.self) { Text($0) }
             Text(PrivacyText.changes)
             Text(PrivacyText.contact)
+            link("Read this policy on GitHub", to: PrivacyText.policyPage)
+            link("Report a problem on GitHub", to: PrivacyText.issuesPage)
             Text(PrivacyText.effective).font(.footnote)
         } header: { title("Privacy policy") }
     }
@@ -115,8 +117,20 @@ struct ParentsSettingsView: View {
     private var creditsSection: some View {
         Section {
             Text("The pictures, music and sounds were made for this game. Words are spoken by the device's own voice.")
-            Text("Chop It is free and open source under the MIT License. Copyright © 2026 Chop It contributors.")
+            Text("Chop It is free and open source under the MIT License. Copyright © 2026 Dhananjay Suresh.")
         } header: { title("Credits") }
+    }
+
+    private func link(_ text: String, to page: URL) -> some View {
+        Link(destination: page) {
+            HStack {
+                Text(text).underline()
+                Spacer()
+                Image(systemName: "arrow.up.forward").accessibilityHidden(true)
+            }
+        }
+        .foregroundStyle(Color(Palette.ink))
+        .accessibilityHint("Opens outside the app")
     }
 
     private func title(_ text: String) -> some View {

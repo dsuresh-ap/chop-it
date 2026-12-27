@@ -9,7 +9,7 @@ final class Settings {
 
     init(store: UserDefaults = .standard) {
         self.store = store
-        store.register(defaults: ["music": true, "sounds": true, "words": true, "sleepMinutes": 0, "difficulty": "easy"])
+        store.register(defaults: ["music": true, "sounds": true, "words": false, "sleepMinutes": 0, "difficulty": "easy"])
     }
 
     var music: Bool { get { store.bool(forKey: "music") } set { set(newValue, "music") } }

@@ -113,8 +113,9 @@ no second one. Each station says where with `watcherSpot`.
 ### Parents' corner
 Behind a gate that needs reading ("Type the numbers: four, nine, two", random each time; a voice asks the child
 to fetch a grown-up). Contains the difficulty, music on/off, sound on/off, spoken
-words on/off, an optional gentle ending ("after 10 or 20 minutes, the kitchen goes to sleep once
-the meal is finished"), a tip about Guided Access, the privacy policy text and credits. No outbound links.
+words on/off (off at first), an optional gentle ending ("after 10 or 20 minutes, the kitchen goes to sleep once
+the meal is finished"), a tip about Guided Access, the privacy policy text with links to
+the project's GitHub page, and credits. Those are the only links out.
 
 ## 3. Technology
 

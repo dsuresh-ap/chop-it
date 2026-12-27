@@ -38,9 +38,15 @@ struct ParentalGateTests {
         #expect(gate.code != old)
     }
 
+    @Test func linksGoToTheProjectPage() {
+        for page in [PrivacyText.policyPage, PrivacyText.issuesPage] {
+            #expect(page.absoluteString.hasPrefix("https://github.com/dsuresh-ap/chop-it/"))
+        }
+    }
+
     @Test func policySaysWhatMatters() {
         let policy = ([PrivacyText.effective, PrivacyText.summary] + PrivacyText.points).joined(separator: " ")
-        for word in ["December 27, 2026", "difficulty", "age range", "collects nothing", "offline", "ads", "analytics", "accounts", "purchases", "Deleting the app"] {
+        for word in ["December 27, 2026", "difficulty", "age range", "collects nothing", "offline", "ads", "analytics", "accounts", "purchases", "only links", "Deleting the app"] {
             #expect(policy.contains(word), "\(word)")
         }
     }
