@@ -1,11 +1,12 @@
 import SpriteKit
 
 /// Rub anywhere or tap: the pin rolls over the dough until it is flat and round, then the sauce goes on by itself.
+/// On medium and hard the pin only rolls one way at a time, and turns when that way is done.
 final class RollStation: StationNode {
     private let centre = CGPoint(x: 0, y: 0)
     private let pinHome = CGPoint(x: 0, y: -140)
     private let doughWidth: CGFloat = 430
-    private let tapsNeeded: CGFloat = 5
+    private var tapsNeeded: CGFloat { CGFloat(level.rolls) }
     /// Rubbing this far does as much as one tap.
     private let rubPerTap: CGFloat = 320
 
@@ -15,8 +16,22 @@ final class RollStation: StationNode {
     private var pin: SKSpriteNode!
     private var progress: CGFloat = 0
     private var isBusy = false
+    private var pinIsAcross = false
+
+    /// Even legs roll up and down, odd legs roll from side to side.
+    private var leg: Int { min(Int(progress * CGFloat(level.rollLegs) + 0.001), level.rollLegs - 1) }
+    private var isAcross: Bool { leg % 2 == 1 }
+
+    /// How far the dough is rolled out one way, from 0 to 1.
+    private func rolled(across: Bool) -> CGFloat {
+        guard level.rollLegs > 1 else { return progress }
+        let done = stride(from: across ? 1 : 0, to: level.rollLegs, by: 2)
+            .map { min(max(progress * CGFloat(level.rollLegs) - CGFloat($0), 0), 1) }
+        return done.reduce(0, +) / CGFloat(done.count)
+    }
 
     override var surface: Surface { .tablecloth }
+    override var watcherSpot: (point: CGPoint, width: CGFloat)? { (CGPoint(x: 250, y: 258), 112) }
 
     override func begin() {
         addShadow(under: centre, size: CGSize(width: 820, height: 512), cornerRadius: 50)
@@ -43,7 +58,7 @@ final class RollStation: StationNode {
 
     /// Starts as a small oval lump and grows into a round base.
     private var doughScale: CGPoint {
-        CGPoint(x: 0.62 + 0.38 * progress, y: 0.48 + 0.52 * progress)
+        CGPoint(x: 0.62 + 0.38 * rolled(across: true), y: 0.48 + 0.52 * rolled(across: false))
     }
 
     private func showProgress(over duration: TimeInterval = 0) {
@@ -60,8 +75,9 @@ final class RollStation: StationNode {
         context.sound.play(.roll)
         showProgress(over: 0.8)
         if !Motion.isReduced {
-            pin.run(.sequence([SKAction.move(to: centre + CGPoint(x: 0, y: 140), duration: 0.45).eased(),
-                               SKAction.move(to: pinHome, duration: 0.45).eased()]))
+            let far = pinIsAcross ? CGPoint(x: 140, y: 0) : CGPoint(x: 0, y: 140)
+            pin.run(.sequence([SKAction.move(to: centre + far, duration: 0.45).eased(),
+                               SKAction.move(to: centre - far, duration: 0.45).eased()]))
         }
         after(0.95) { [weak self] in self?.strokeEnded() }
     }
@@ -69,16 +85,29 @@ final class RollStation: StationNode {
     override func rubbed(from: CGPoint, to: CGPoint) {
         guard !isBusy else { return }
         // The pin drifts to the finger instead of jumping.
-        let target = CGPoint(x: min(max(to.x, -70), 70), y: min(max(to.y, pinHome.y), centre.y + 150))
+        let along: CGFloat = 145, aside: CGFloat = level.rollLegs > 1 ? 0 : 70
+        let limit = pinIsAcross ? CGPoint(x: along, y: aside) : CGPoint(x: aside, y: along)
+        let target = CGPoint(x: min(max(to.x, -limit.x), limit.x), y: min(max(to.y, -limit.y), limit.y))
         pin.position = pin.position + (target - pin.position) * 0.35
-        progress = min(progress + min(from.distance(to: to), 60) / (rubPerTap * tapsNeeded), 1)
+        let moved = level.rollLegs == 1 ? from.distance(to: to) : abs(pinIsAcross ? to.x - from.x : to.y - from.y)
+        let legEnd = CGFloat(leg + 1) / CGFloat(level.rollLegs)
+        progress = min(progress + min(moved, 60) / (rubPerTap * tapsNeeded), legEnd)
         showProgress()
         context.sound.play(.roll)
-        if progress >= 1 { strokeEnded() }
+        if progress >= legEnd { strokeEnded() }
+    }
+
+    /// The pin turns when the dough needs rolling the other way.
+    private func turnPin() {
+        guard isAcross != pinIsAcross else { return isBusy = false }
+        isBusy = true
+        pinIsAcross = isAcross
+        pin.run(SKAction.rotate(toAngle: pinIsAcross ? .pi / 2 : 0, duration: Motion.isReduced ? 0 : 0.5).eased())
+        pin.glide(to: pinIsAcross ? CGPoint(x: -140, y: 0) : pinHome, duration: 0.5) { [weak self] in self?.isBusy = false }
     }
 
     private func strokeEnded() {
-        guard progress > 0.999 else { return isBusy = false }
+        guard progress > 0.999 else { return turnPin() }
         isBusy = true
         let pizza = Art.sprite("dish_pizza_raw", width: doughWidth)
         pizza.position = centre

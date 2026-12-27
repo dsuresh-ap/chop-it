@@ -11,8 +11,7 @@ final class ServeStation: StationNode {
     private let spoonHome = CGPoint(x: 215, y: -290)
     private let spoonTilt: CGFloat = -0.35
 
-    private let guest = SKNode()
-    private var openMouth: SKSpriteNode!
+    private var guest: GuestNode!
     /// Only soup and fruit salad are eaten with a spoon. The origin is the bowl of the spoon.
     private var spoon: SKNode?
     private var dish: DishNode!
@@ -24,15 +23,7 @@ final class ServeStation: StationNode {
     override var surface: Surface { .table(top: tableTop) }
 
     override func begin() {
-        let name = meal.recipe.guest
-        let happy = Art.sprite("guest_\(name)_happy", width: guestWidth)
-        happy.anchorPoint.y = 0
-        guest.addChild(happy)
-        openMouth = Art.sprite("guest_\(name)_open", width: guestWidth)
-        openMouth.anchorPoint.y = 0
-        openMouth.zPosition = 1
-        openMouth.alpha = 0
-        guest.addChild(openMouth)
+        guest = GuestNode(meal.recipe.guest, width: guestWidth)
         guest.position.y = tableTop
         guest.makeAccessible("Friend")
         addChild(guest)
@@ -73,9 +64,7 @@ final class ServeStation: StationNode {
 
     private func isNear(_ point: CGPoint) -> Bool { point.y > dishHome.y + 70 }
 
-    private func setMouth(open: Bool) {
-        openMouth.run(.fadeAlpha(to: open ? 1 : 0, duration: 0.2), withKey: "mouth")
-    }
+    private func setMouth(open: Bool) { guest.setMouth(open: open) }
 
     private func feed() {
         guard !isBusy, eaten < bites else { return }
@@ -175,6 +164,13 @@ final class ServeStation: StationNode {
         if dish.kind == .sandwich { return DishNode.sandwich(fillings: meal.chosen, width: 120, withLid: true) }
         let node = SKNode()
         node.addChild(Art.sprite(dish.kind == .pizza ? "dish_pizza_baked" : "dish_pancake_cooked", width: 104))
+        if dish.kind == .pancakes, meal.hasSyrup {
+            let syrup = SKShapeNode(ellipseOf: CGSize(width: 74, height: 62))
+            syrup.fillColor = Palette.syrup
+            syrup.strokeColor = .clear
+            syrup.zPosition = 0.5
+            node.addChild(syrup)
+        }
         if !meal.toppings.isEmpty { addPiece(meal.toppings[eaten % meal.toppings.count].food, width: 58, to: node) }
         return node
     }

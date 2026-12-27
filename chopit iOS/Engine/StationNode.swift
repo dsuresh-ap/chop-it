@@ -20,10 +20,12 @@ class StationNode: SKNode {
 
     let context: StationContext
     var meal: MealState { context.meal }
+    var level: Difficulty { context.meal.level }
     var onFinish: () -> Void = {}
     private(set) var isFinished = false
 
     private var draggables: [Draggable] = []
+    private weak var crust: SKNode?
     private struct Press {
         var start: CGPoint, last: CGPoint, travel: CGFloat = 0, item: Draggable?, grab: CGPoint
         /// Where and when the finger last really moved, so that a trembling palm counts as resting.
@@ -46,10 +48,33 @@ class StationNode: SKNode {
     /// Choose `.tablecloth` when the tools are drawn from above.
     var surface: Surface { .counter(top: Self.counterTop) }
     var hintPoint: CGPoint? { nil }
+    /// Where a friend stands and watches (bottom middle, and width). Nil when a friend is there for another reason.
+    /// Keep it clear of everything that is tapped. A tap on the friend is answered by the friend, not by the station.
+    var watcherSpot: (point: CGPoint, width: CGFloat)? { nil }
     /// A tap that did not land on an enabled draggable.
     func tapped(at point: CGPoint) {}
     /// A finger moving that is not carrying a draggable.
     func rubbed(from: CGPoint, to: CGPoint) {}
+
+    private(set) var watcher: GuestNode?
+
+    /// Called by KitchenScene after `begin()`.
+    func addWatcher() {
+        guard let spot = watcherSpot else { return }
+        let friend = GuestNode(meal.recipe.guest, width: spot.width)
+        friend.position = spot.point
+        friend.zPosition = -0.5         // behind everything on the counter
+        friend.looksLeft = spot.point.x > 0
+        if case .counter = surface {} else { friend.addShelf() }
+        addChild(friend)
+        watcher = friend
+    }
+
+    private func isOnWatcher(_ point: CGPoint) -> Bool {
+        guard let watcher, watcher.parent === self else { return false }
+        return abs(point.x - watcher.position.x) < watcher.size.width / 2
+            && (0...watcher.size.height).contains(point.y - watcher.position.y)
+    }
 
     @discardableResult
     func add(_ item: Draggable, label: String? = nil) -> Draggable {
@@ -70,6 +95,7 @@ class StationNode: SKNode {
         isFinished = true
         stopHints()
         context.sound.play(.ready)
+        watcher?.cheer()
         after(rest) { [weak self] in self?.onFinish() }
     }
 
@@ -81,6 +107,59 @@ class StationNode: SKNode {
         shadow.position = centre + CGPoint(x: 10, y: -18)
         shadow.zPosition = -1
         addChild(shadow)
+    }
+
+    /// Calls `tick` on every frame with the seconds since the last one, until the key is removed.
+    func everyFrame(_ key: String, _ tick: @escaping (CGFloat) -> Void) {
+        var last: CGFloat = 0
+        run(.customAction(withDuration: 3600) { _, now in
+            tick(now - last)
+            last = now
+        }, withKey: key)
+    }
+
+    /// Not that one, or not now. The same soft answer everywhere: no buzzer, nothing is lost.
+    func refuse(_ node: SKNode) {
+        guard node.action(forKey: "shake") == nil else { return }
+        node.shakeHead()
+        UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 0.3)
+    }
+
+    /// Food that waits in the heat gets darker, and burns if nobody comes.
+    func startBrowning(_ food: SKNode, radius: CGFloat, patience: TimeInterval, burnt: @escaping () -> Void) {
+        let crust = SKShapeNode(circleOfRadius: radius)
+        crust.fillColor = Palette.ink
+        crust.strokeColor = .clear
+        crust.zPosition = 5
+        crust.alpha = 0
+        food.addChild(crust)
+        self.crust = crust
+        crust.run(.fadeAlpha(to: 0.35, duration: patience), withKey: "fade")
+        run(.sequence([.wait(forDuration: patience), .run { [weak self] in
+            self?.crust?.run(.fadeAlpha(to: 0.8, duration: 0.5), withKey: "fade")
+            burnt()
+        }]), withKey: "burn")
+    }
+
+    /// Someone came in time.
+    func stopBrowning() {
+        removeAction(forKey: "burn")
+        crust?.removeAction(forKey: "fade")
+    }
+
+    /// A little smoke from something that cooked too long.
+    func puffSmoke(at point: CGPoint) {
+        for i in 0..<3 {
+            let puff = SKShapeNode(circleOfRadius: 34 + CGFloat(i) * 8)
+            puff.fillColor = Palette.cream.withAlphaComponent(0.55)
+            puff.strokeColor = .clear
+            puff.position = point + CGPoint(x: CGFloat(i - 1) * 52, y: CGFloat(i % 2) * 24)
+            puff.zPosition = 60
+            puff.alpha = 0
+            addChild(puff)
+            if !Motion.isReduced { puff.run(SKAction.moveBy(x: 0, y: 130, duration: 1.8).eased()) }
+            puff.run(.sequence([.fadeAlpha(to: 1, duration: 0.4), .fadeAlpha(to: 0, duration: 1.4), .removeFromParent()]))
+        }
     }
 
     // MARK: Touch routing (called by KitchenScene, points in station space)
@@ -139,7 +218,12 @@ class StationNode: SKNode {
                 sendHome(item)
             }
         } else if !cancelled, press.travel <= wobble {
-            tapped(at: point)
+            if isOnWatcher(point) {
+                context.sound.play(.pick)
+                watcher?.cheer()
+            } else {
+                tapped(at: point)
+            }
         }
     }
 
@@ -152,11 +236,11 @@ class StationNode: SKNode {
 
     // MARK: Hints
 
-    private var hintWait: TimeInterval = 7
+    private var hintWait: TimeInterval = 0
     private weak var hintHand: SKNode?
 
     func restartHints() {
-        hintWait = 7
+        hintWait = level.hintDelay
         hintHand?.fadeOutAndRemove(0.2)
         scheduleHint()
     }

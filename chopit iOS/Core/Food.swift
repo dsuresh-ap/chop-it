@@ -33,6 +33,20 @@ enum Food: String, CaseIterable, Hashable {
         }
     }
 
+    /// Colour under the skin. Nil for foods that are not peeled.
+    var flesh: UIColor? {
+        switch self {
+        case .carrot: UIColor(hex: 0xF0BE8C)
+        case .potato: UIColor(hex: 0xF3E6BE)
+        case .cucumber: UIColor(hex: 0xDFE8C4)
+        case .banana: UIColor(hex: 0xF7EDCF)
+        case .apple: UIColor(hex: 0xF5EACB)
+        case .orange: UIColor(hex: 0xEFC592)
+        case .kiwi: UIColor(hex: 0xB7CB7E)
+        default: nil
+        }
+    }
+
     var wholeArt: String { "food_\(rawValue)" }
     var pieceArt: String { "piece_\(rawValue)" }
 }

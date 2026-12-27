@@ -1,8 +1,9 @@
 import SpriteKit
 
 /// The pizza goes into the oven, glows for a while, turns golden and comes out again.
+/// On medium and hard it burns if it stays in too long. Then a fresh one is ready to try again.
 final class BakeStation: StationNode {
-    private enum Stage { case raw, baking, golden, out }
+    private enum Stage { case raw, baking, golden, burnt, out }
 
     private let ovenCentre = CGPoint(x: 160, y: -20)
     /// Middle of the oven window.
@@ -16,6 +17,8 @@ final class BakeStation: StationNode {
     private var pizza: Draggable!
     private var rawDish: DishNode!
     private var glow: SKShapeNode!
+
+    override var watcherSpot: (point: CGPoint, width: CGFloat)? { (CGPoint(x: -330, y: Self.counterTop), 180) }
 
     override func begin() {
         let oven = Art.sprite("tool_oven", width: 560)
@@ -44,7 +47,7 @@ final class BakeStation: StationNode {
         pizza = add(Draggable(node, home: plateCentre, radius: 170), label: "Pizza")
         pizza.onTap = { [weak self] in self?.moveOn() }
         pizza.onDrop = { [weak self] point in
-            guard let self, stage == .golden || point.distance(to: ovenCentre) < 330 else { return false }
+            guard let self, stage == .golden || stage == .burnt || point.distance(to: ovenCentre) < 330 else { return false }
             moveOn()
             return true
         }
@@ -53,7 +56,7 @@ final class BakeStation: StationNode {
     override var hintPoint: CGPoint? {
         switch stage {
         case .raw: plateCentre
-        case .golden: inside
+        case .golden, .burnt: inside
         case .baking, .out: nil
         }
     }
@@ -66,6 +69,7 @@ final class BakeStation: StationNode {
         switch stage {
         case .raw: putIn()
         case .golden: takeOut()
+        case .burnt: startAgain()
         case .baking, .out: break
         }
     }
@@ -98,11 +102,42 @@ final class BakeStation: StationNode {
             pizza.home = inside
             add(pizza)
             stage = .golden
+            guard let patience = level.pizzaPatience else { return }
+            pizza.node.nudge()
+            startBrowning(pizza.node, radius: plateWidth * 0.43, patience: patience) { [weak self] in
+                guard let self else { return }
+                stage = .burnt
+                puffSmoke(at: inside)
+            }
+        }
+    }
+
+    /// The burnt pizza comes out, and turns into a new one with the same toppings.
+    private func startAgain() {
+        stage = .baking
+        remove(pizza)
+        context.sound.play(.pick)
+        glow.run(.fadeAlpha(to: 0, duration: 0.6))
+        pizza.node.glide(to: plateCentre, duration: 0.7)
+        after(1) { [weak self] in self?.pizza.node.run(.fadeAlpha(to: 0, duration: 0.5)) }
+        after(1.6) { [weak self] in
+            guard let self else { return }
+            meal.isBaked = false
+            pizza.node.removeAllChildren()
+            rawDish = DishNode(meal: meal, diameter: plateWidth, plate: false)
+            pizza.node.addChild(rawDish)
+            pizza.node.zPosition = 10
+            pizza.node.fadeInSoftly(0.5)
+            context.sound.play(.place)
+            pizza.home = plateCentre
+            add(pizza)
+            stage = .raw
         }
     }
 
     private func takeOut() {
         stage = .out
+        stopBrowning()
         remove(pizza)
         context.sound.play(.pick)
         glow.run(.fadeAlpha(to: 0, duration: 0.6))

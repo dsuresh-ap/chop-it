@@ -6,6 +6,7 @@ struct ParentsSettingsView: View {
     @State private var music = Settings.shared.music
     @State private var sounds = Settings.shared.sounds
     @State private var words = Settings.shared.words
+    @State private var difficulty = Settings.shared.difficulty
     @State private var sleepMinutes = Settings.shared.sleepMinutes
 
     var body: some View {
@@ -13,6 +14,7 @@ struct ParentsSettingsView: View {
             header
             Form {
                 Group {
+                    difficultySection
                     soundSection
                     sleepSection
                     guidedAccessSection
@@ -29,6 +31,7 @@ struct ParentsSettingsView: View {
         .onChange(of: music) { Settings.shared.music = music }
         .onChange(of: sounds) { Settings.shared.sounds = sounds }
         .onChange(of: words) { Settings.shared.words = words }
+        .onChange(of: difficulty) { Settings.shared.difficulty = difficulty }
         .onChange(of: sleepMinutes) { Settings.shared.sleepMinutes = sleepMinutes }
     }
 
@@ -47,6 +50,28 @@ struct ParentsSettingsView: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
         .frame(maxWidth: 720)
+    }
+
+    private var difficultySection: some View {
+        Section {
+            Picker("Difficulty", selection: $difficulty) {
+                Text("Easy").tag(Difficulty.easy)
+                Text("Medium").tag(Difficulty.medium)
+                Text("Hard").tag(Difficulty.hard)
+            }
+            .tint(Color(Palette.ink))
+        } header: { title("Difficulty") } footer: {
+            Text(difficultyText).foregroundStyle(Color(Palette.ink))
+        }
+    }
+
+    private var difficultyText: String {
+        let what = switch difficulty {
+        case .easy: "For ages 2 to 4. No timing and no wrong answers."
+        case .medium: "Friends ask for what they would like, the knife needs aiming, food can burn, and there is peeling, grating and measuring. Ring the bell for a customer rush."
+        case .hard: "Orders to remember, foods a friend must not have, a flame to watch, quicker timing, and a busier customer rush."
+        }
+        return what + " It also changes with the chef's hats on the home screen: tap once to wake them, then pick one, two or three."
     }
 
     private var soundSection: some View {

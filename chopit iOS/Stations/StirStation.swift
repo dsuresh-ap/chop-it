@@ -1,6 +1,7 @@
 import SpriteKit
 
 /// Drag anywhere on the pot to move the spoon, or tap for one slow turn.
+/// On medium and hard an arrow shows which way to stir, and changes now and then.
 final class StirStation: StationNode {
     var vessel = Vessel.pot
 
@@ -9,20 +10,28 @@ final class StirStation: StationNode {
     private let openingRadius: CGFloat = 207
     /// How far from the middle the spoon can go.
     private let reach: CGFloat = 130
-    /// Spoon travel for one round. Just under five of them finish the job.
+    /// Spoon travel for one round.
     private var oneTurn: CGFloat { reach * 2 * .pi }
 
     private var spoon: Draggable!
     private var travelled: CGFloat = 0
-    private var progress: CGFloat { min(travelled / (oneTurn * 4.9), 1) }
+    private var progress: CGFloat { min(travelled / (oneTurn * level.stirRounds), 1) }
     private var isTurning = false
     private var swirl: CGFloat = 0
     /// The middle drifts further than the outside.
     private let rings: [(node: SKNode, speed: CGFloat)] = [(SKNode(), 0.45), (SKNode(), 0.75)]
     private let mixed = SKNode()
     private var yolks: [SKNode] = []
+    private let arrow = SKNode()
+
+    /// 1 is anticlockwise, -1 clockwise. Nil means that either will do.
+    private var way: CGFloat? {
+        guard let changes = level.stirChanges else { return nil }
+        return min(Int(progress * CGFloat(changes + 1)), changes) % 2 == 0 ? -1 : 1
+    }
 
     override var surface: Surface { .tablecloth }
+    override var watcherSpot: (point: CGPoint, width: CGFloat)? { (CGPoint(x: -405, y: -60), 170) }
 
     override func begin() {
         let pot = Art.sprite(vessel == .pot ? "tool_pot" : "tool_mixbowl", width: vesselWidth)
@@ -50,6 +59,7 @@ final class StirStation: StationNode {
         spoon.onTap = { [weak self] in self?.turn() }
         spoon.onMove = { [weak self] old, new in self?.dragged(from: old, to: new) }
         spoon.onDrop = { _ in true }
+        if level.stirChanges != nil { addArrow() }
     }
 
     override var hintPoint: CGPoint? { isTurning || progress >= 1 ? nil : centre }
@@ -69,6 +79,7 @@ final class StirStation: StationNode {
         let start = spoon.node.position - centre
         let angle = atan2(start.y, start.x), radius = start.length, before = travelled
         let seconds: CGFloat = 2.4
+        var turned = angle, last: CGFloat = 0
         let round = SKAction.customAction(withDuration: seconds) { [weak self] _, elapsed in
             guard let self, progress < 1 else { return }
             let t = min(elapsed / seconds, 1)
@@ -77,8 +88,9 @@ final class StirStation: StationNode {
                 stir(to: before + eased * oneTurn)
             } else {
                 let r = radius + (reach - radius) * min(t * 3, 1)
-                let a = angle + eased * 2 * .pi
-                moveSpoon(from: spoon.node.position, to: centre + CGPoint(x: cos(a) * r, y: sin(a) * r))
+                turned += (eased - last) * 2 * .pi * (way ?? 1)        // follows the arrow, even half way round
+                last = eased
+                moveSpoon(from: spoon.node.position, to: centre + CGPoint(x: cos(turned) * r, y: sin(turned) * r))
             }
         }
         run(.sequence([round, .run { [weak self] in self?.isTurning = false }]), withKey: "turn")
@@ -88,17 +100,24 @@ final class StirStation: StationNode {
         spoon.node.position = new
         spoon.home = new
         let a = old - centre, b = new - centre
-        swirl += min(max((a.x * b.y - a.y * b.x) / (reach * reach), -0.08), 0.08)
+        let turn = a.x * b.y - a.y * b.x
+        swirl += min(max(turn / (reach * reach), -0.08), 0.08)
         for ring in rings {
             let drift = SKAction.rotate(toAngle: swirl * ring.speed, duration: 0.5)
             drift.timingMode = .easeOut
             ring.node.run(drift, withKey: "drift")
         }
+        if let way, turn * way <= 0 {
+            if turn != 0 { arrow.nudge() }
+            return
+        }
         stir(to: travelled + min(old.distance(to: new), 40))
     }
 
     private func stir(to distance: CGFloat) {
+        let before = way
         travelled = distance
+        if way != before { showWay() }
         context.sound.play(.stir)
         mixed.alpha = progress
         for yolk in yolks { yolk.alpha = 1 - progress }
@@ -106,6 +125,33 @@ final class StirStation: StationNode {
             remove(spoon)
             finish()
         }
+    }
+
+    /// A curved arrow above the pot.
+    private func addArrow() {
+        let radius: CGFloat = 306, end = CGFloat.pi * 0.36
+        let arc = CGMutablePath()
+        arc.addArc(center: .zero, radius: radius, startAngle: .pi - end, endAngle: end, clockwise: true)
+        let tip = CGPoint(x: cos(end), y: sin(end)) * radius
+        arc.move(to: tip + CGPoint(x: -34, y: -2))
+        arc.addLine(to: tip)
+        arc.addLine(to: tip + CGPoint(x: -4, y: 34))
+        let line = SKShapeNode(path: arc)
+        line.strokeColor = Palette.carrot
+        line.lineWidth = 14
+        line.lineCap = .round
+        line.lineJoin = .round
+        arrow.addChild(line)
+        arrow.position = centre
+        arrow.zPosition = 40
+        addChild(arrow)
+        showWay()
+    }
+
+    private func showWay() {
+        guard let way else { return }
+        arrow.fadeInSoftly(0.5)
+        arrow.xScale = -way         // drawn clockwise
     }
 
     // MARK: What is in the pot
@@ -144,7 +190,8 @@ final class StirStation: StationNode {
 
     /// The eggs from the step before melt into the batter.
     private func addYolks() {
-        yolks = [CGPoint(x: -75, y: 25), CGPoint(x: 70, y: -40)].map { spot in
+        let spots = [CGPoint(x: -75, y: 25), CGPoint(x: 70, y: -40), CGPoint(x: 55, y: 95), CGPoint(x: -55, y: -100)]
+        yolks = spots.prefix(level.eggs).map { spot in
             let yolk = Art.sprite("tool_yolk", width: 150)
             yolk.position = spot
             rings[1].node.addChild(yolk)

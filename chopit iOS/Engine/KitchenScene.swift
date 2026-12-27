@@ -57,8 +57,10 @@ final class KitchenScene: SKScene {
         #if DEBUG
         // -recipe soup opens a meal; add -station 2 to jump to its third step.
         let defaults = UserDefaults.standard
+        if defaults.double(forKey: "speed") > 0 { speed = defaults.double(forKey: "speed") }      // everything, autoplay too
         if defaults.bool(forKey: "autoplay") { startAutoplay() }
         if defaults.bool(forKey: "asleep") { clock = PlayClock(startedAt: .distantPast) }     // with -sleepMinutes 10: bedtime now
+        if defaults.string(forKey: "recipe") == "rush" { return startRush() }
         if let name = defaults.string(forKey: "recipe"), let recipe = Recipe(rawValue: name) {
             cook(recipe, from: defaults.integer(forKey: "station"))
             return
@@ -79,6 +81,7 @@ final class KitchenScene: SKScene {
         }
         let home = HomeNode(context: StationContext(meal: MealState(recipe: .soup)))
         home.onPick = { [weak self] in self?.cook($0) }
+        home.onRush = { [weak self] in self?.startRush() }
         home.onParents = { [weak self] in self?.onParentsCorner() }
         show(home)
     }
@@ -90,16 +93,23 @@ final class KitchenScene: SKScene {
     }
 
     private func cook(_ recipe: Recipe, from index: Int = 0) {
-        let meal = MealState(recipe: recipe)
+        let meal = MealState(recipe: recipe, level: Settings.shared.difficulty)
         self.meal = meal
-        steps = Array(recipe.steps.dropFirst(index))
+        steps = Array(meal.steps.dropFirst(index))
         #if DEBUG
         if index > 0 { Station.pretendEarlierSteps(meal, before: index) }
         #endif
         nextStep()
     }
 
+    private func startRush() {
+        meal = MealState(recipe: .soup, level: Settings.shared.difficulty)      // only its level matters
+        steps = [.rush]
+        nextStep()
+    }
+
     private func nextStep() {
+        while let meal, let step = steps.first, !Station.isNeeded(step, for: meal) { steps.removeFirst() }
         guard let meal, !steps.isEmpty else { return showHome() }
         let station = Station.make(steps.removeFirst(), context: StationContext(meal: meal))
         station.onFinish = { [weak self] in self?.nextStep() }
@@ -115,6 +125,7 @@ final class KitchenScene: SKScene {
         setBackdrop(next.surface)
         next.fadeInSoftly(0.6)
         next.begin()
+        next.addWatcher()
         next.restartHints()
         homeButton.isHidden = next is HomeNode || next is SleepNode
         homeButton.isAccessibilityElement = !homeButton.isHidden     // VoiceOver reads hidden nodes too

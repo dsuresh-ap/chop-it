@@ -22,6 +22,8 @@ final class WashStation: StationNode {
     private var isBusy = true
     private let water = SKNode()
 
+    override var watcherSpot: (point: CGPoint, width: CGFloat)? { (CGPoint(x: -400, y: Self.counterTop), 170) }
+
     override func begin() {
         addSink()
         addWater()
@@ -60,7 +62,7 @@ final class WashStation: StationNode {
         let place = point - food.position
         let nearest = mud.indices.filter { mud[$0].amount > 0 }
             .min { mud[$0].node.position.distance(to: place) < mud[$1].node.position.distance(to: place) }
-        if let nearest { wash([nearest], by: 1) }
+        if let nearest { wash([nearest], by: level.mudPerTap) }
     }
 
     override func rubbed(from: CGPoint, to: CGPoint) {
@@ -68,7 +70,7 @@ final class WashStation: StationNode {
         let near = mud.indices.filter {
             mud[$0].amount > 0 && distance(from: food.position + mud[$0].node.position, toLine: from, to) < 85
         }
-        if !near.isEmpty { wash(near, by: min(from.distance(to: to), 60) / 280) }
+        if !near.isEmpty { wash(near, by: min(from.distance(to: to), 60) / 280 * level.mudPerTap) }
     }
 
     private func wash(_ indices: [Int], by amount: CGFloat) {
@@ -79,7 +81,7 @@ final class WashStation: StationNode {
             mud[index].node.run(.fadeAlpha(to: mud[index].amount, duration: 0.35), withKey: "fade")
         }
         let left = mud.map(\.amount).reduce(0, +) / CGFloat(mud.count)
-        if left <= 0.201 { finishFood() }
+        if left <= level.mudAllowed { finishFood() }
     }
 
     private func finishFood() {

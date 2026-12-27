@@ -20,6 +20,7 @@ enum Palette {
     static let sky = UIColor(hex: 0xA9C3C9)
     static let berry = UIColor(hex: 0x7E88AD)
     static let dough = UIColor(hex: 0xEBD3A8)
+    static let syrup = UIColor(hex: 0xA3683C)
 }
 
 extension UIColor {

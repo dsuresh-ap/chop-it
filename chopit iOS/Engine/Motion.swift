@@ -43,6 +43,14 @@ extension SKNode {
                        SKAction.scale(by: 1 / 0.94, duration: 0.2).eased()]), withKey: "nudge")
     }
 
+    /// A small, slow "no".
+    func shakeHead() {
+        let steps: [SKAction] = Motion.isReduced
+            ? [.fadeAlpha(to: 0.5, duration: 0.2), .fadeAlpha(to: 1, duration: 0.2)]
+            : [(0.09, 0.1), (-0.18, 0.16), (0.09, 0.1)].map { SKAction.rotate(byAngle: $0, duration: $1).eased() }
+        run(.sequence(steps), withKey: "shake")
+    }
+
     /// Runs a block later, tied to this node: if the node goes away, so does the block.
     func after(_ seconds: TimeInterval, _ block: @escaping () -> Void) {
         run(.sequence([.wait(forDuration: seconds), .run(block)]))

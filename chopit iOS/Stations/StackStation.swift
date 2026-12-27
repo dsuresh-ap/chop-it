@@ -1,6 +1,7 @@
 import SpriteKit
 
 /// Fillings go on the bread in any order, then the lid lowers itself.
+/// On medium and hard the friend's card shows the order, with the bottom filling at the bottom.
 final class StackStation: StationNode {
     private let centre = CGPoint(x: -110, y: -130)
     private let sandwichWidth: CGFloat = 460
@@ -8,9 +9,14 @@ final class StackStation: StationNode {
     /// Where DishNode puts each filling, three pieces a layer, from the bottom up.
     private var slots: [SKSpriteNode] = []
     private var lid = SKNode()
-    private var waiting: [Draggable] = []
+    private var waiting: [(food: Food, item: Draggable)] = []
     private var order: [Food] = []
+    /// From the bottom up. Empty when any order will do.
+    private var wanted: [Food] = []
+    private var card: OrderCard?
     private var isMoving = false
+
+    override var watcherSpot: (point: CGPoint, width: CGFloat)? { level.hasOrders ? nil : (CGPoint(x: -330, y: Self.counterTop), 180) }
 
     override func begin() {
         // Borrow the finished sandwich: keep its bread, use the rest as a plan.
@@ -41,26 +47,42 @@ final class StackStation: StationNode {
             node.zPosition = 30
             let item = add(Draggable(node, home: home, radius: 95), label: food.word)
             item.onTap = { [weak self, weak item] in
-                if let item { self?.place(item, food) }
+                guard let self, let item else { return }
+                if isNext(food) { place(item, food) } else { refuse(item.node) }
             }
             item.onDrop = { [weak self, weak item] point in
                 guard let self, let item, abs(point.x - centre.x) < 320 else { return false }
+                guard isNext(food) else { refuse(item.node); return false }
                 place(item, food)
                 return true
             }
-            waiting.append(item)
+            waiting.append((food, item))
         }
-        if waiting.isEmpty { close() }
+        if waiting.isEmpty { return close() }
+
+        guard level.hasOrders else { return }
+        wanted = meal.chosen.shuffled()
+        let card = OrderCard(wanted.reversed(), columns: 1, guest: meal.recipe.guest, shownFor: level.orderShownFor)
+        card.position = CGPoint(x: -330, y: 115)
+        addChild(card)
+        self.card = card
     }
 
-    override var hintPoint: CGPoint? { isMoving ? nil : waiting.first?.home }
+    override func tapped(at point: CGPoint) {
+        if let card, card.contains(tap: point) { card.peek() }
+    }
+
+    private func isNext(_ food: Food) -> Bool { wanted.isEmpty || wanted[order.count] == food }
+
+    override var hintPoint: CGPoint? { isMoving ? nil : waiting.first { isNext($0.food) }?.item.home }
 
     /// The three pieces spread out over the bread while they travel.
     private func place(_ item: Draggable, _ food: Food) {
         remove(item)
-        waiting.removeAll { $0 === item }
+        waiting.removeAll { $0.item === item }
         let layer = order.count
         order.append(food)
+        card?.tick(meal.chosen.count - 1 - layer)
         isMoving = true
         context.sound.play(.pick)
 
