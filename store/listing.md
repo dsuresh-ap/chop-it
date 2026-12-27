@@ -1,0 +1,71 @@
+# App Store listing
+
+Copy each field into App Store Connect. `python3 tools/check_listing.py` checks the length limits.
+
+## Name
+Chop It: Calm Kids Cooking
+
+## Subtitle
+Cook a meal, feed a friend
+
+## Promotional text
+Six meals to make by hand, and a hungry friend waiting for each one. No ads, no purchases, no accounts. Works offline.
+
+## Description
+Pick a meal, choose what goes in it, and cook it step by step: wash, chop, stir, roll, bake and flip. Then feed it to a hungry bear, bunny or cat.
+
+Chop It is a calm cooking game for young children. On the easy level there are no scores, no timers and no wrong answers. Every step can be done by tapping, so small hands can finish a whole meal on their own.
+
+SIX MEALS
+Soup, pizza, fruit salad, sandwich, pancakes and smoothie. On easy, children choose the ingredients and every combination works.
+
+GENTLE BY DESIGN
+• Soft colours, slow movement and one thing to do at a time
+• One quiet tune and soft kitchen sounds, each easy to switch off
+• No points, streaks, rewards or reminders to come back
+
+ROOM TO GROW
+When easy gets too easy, tap the chef's hats. On medium and hard, friends order what they want, the knife needs aiming, food can burn, and there is peeling, measuring, grating and seasoning. Ring the bell for a customer rush.
+
+FOR PARENTS
+• No ads, no purchases, no accounts and no links out of the game
+• Collects no data
+• Works without the internet
+• A parents' corner behind a grown-ups' question: difficulty, music, sounds, spoken words and an optional sleep time that ends play after a finished meal
+• Follows the Reduce Motion setting
+
+For iPad and iPhone. Spoken words are in English.
+
+## Keywords
+toddler,preschool,pizza,pancakes,chef,kitchen,soup,smoothie,food,pretend,play,offline,quiet,recipe
+
+## Support URL
+https://github.com/dsuresh-ap/chop-it/blob/main/SUPPORT.md
+
+## Privacy policy URL
+https://github.com/dsuresh-ap/chop-it/blob/main/PRIVACY.md
+
+## Copyright
+2026 Dhananjay Suresh
+
+## Notes for review
+Chop It is a free, offline cooking game for the Kids category, ages 5 and under. No sign-in is needed.
+
+How to play: tap any meal on the home screen, then tap the food or tool shown. If nothing is touched for 7 seconds, a hand shows where to tap. Every step can be finished by tapping. To leave a meal, tap the house at the top left twice.
+
+Difficulty: tap the chef's hats on the home screen once to wake them, then tap the second or third hat. A bell then appears on the counter and opens the customer rush, where friends order several dishes at once.
+
+Parents' corner: tap the two-person icon at the bottom left. The parental gate asks the adult to type three numbers written as words. It holds the settings, the full privacy policy and the credits. There are no links or purchases anywhere in the app.
+
+Age range: the app calls the Declared Age Range API at launch only when requiredRegulatoryFeatures contains declaredAgeRangeRequired. The result is discarded. It is not used, stored or sent, and the game is the same for every age.
+
+The app makes no network requests and contains no third-party code.
+
+## Screenshots
+Upload in number order. All are landscape PNG without transparency.
+
+| Folder | Size | App Store Connect slot |
+|---|---|---|
+| `screenshots/ipad-13` | 2752 x 2064 | iPad 13-inch |
+| `screenshots/iphone-large` | 2868 x 1320 | iPhone, large display |
+| `screenshots/iphone-medium` | 2622 x 1206 | iPhone, medium display (the large set, scaled down) |

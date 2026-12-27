@@ -20,6 +20,11 @@ class GameViewController: UIViewController {
         kitchen = scene
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        AgeSignal.askIfRequired(in: self)
+    }
+
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         openKitchen()
