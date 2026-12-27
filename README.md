@@ -32,7 +32,8 @@ For small hands, turn on **Guided Access** (Settings, Accessibility) to keep the
 | Music and sounds | Composed in code by [tools/make_audio.py](tools/make_audio.py) |
 | Spoken words | On-device speech |
 
-Why it is built this way, with the research behind it: [docs/PLAN.md](docs/PLAN.md). App Store checklist: [docs/RELEASE.md](docs/RELEASE.md).
+Why it is built this way, with the research behind it: [docs/PLAN.md](docs/PLAN.md). App Store checklist: [docs/RELEASE.md](docs/RELEASE.md),
+listing: [store/listing.md](store/listing.md).
 
 ## Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md). Privacy: [PRIVACY.md](PRIVACY.md). Licence: [MIT](LICENSE), including art and audio.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Help: [SUPPORT.md](SUPPORT.md). Privacy: [PRIVACY.md](PRIVACY.md). Licence: [MIT](LICENSE), including art and audio.

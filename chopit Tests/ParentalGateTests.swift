@@ -40,7 +40,7 @@ struct ParentalGateTests {
 
     @Test func policySaysWhatMatters() {
         let policy = ([PrivacyText.effective, PrivacyText.summary] + PrivacyText.points).joined(separator: " ")
-        for word in ["December 26, 2026", "collects nothing", "offline", "ads", "analytics", "accounts", "purchases", "deleted"] {
+        for word in ["December 27, 2026", "difficulty", "age range", "collects nothing", "offline", "ads", "analytics", "accounts", "purchases", "Deleting the app"] {
             #expect(policy.contains(word), "\(word)")
         }
     }
