@@ -73,3 +73,22 @@ Upload in number order. All are landscape PNG without transparency.
 | `screenshots/iphone-duo-inner` | 2853 x 2007 | iPhone Duo, inner display |
 
 Both iPhone Duo sizes share one slot, which takes 10. Upload all seven inner ones, then `1-home`, `2-chop` and `7-rush` from outer.
+
+## Header and search pictures
+Made from the game's own art by `swift tools/make_store_art.swift store/creative`. Add `--guides` to outline Apple's safe area
+while checking, but never upload those. Shown on iOS and iPadOS 27 or later.
+
+| File | Size | App Store Connect slot |
+|---|---|---|
+| `creative/header.png` | 3840 x 1646 | Header |
+| `creative/search.png` | 3840 x 2560 | Search Results |
+
+## App previews
+26 seconds of real play with the game's own music and sounds, filmed in the iOS Simulator. A pale ring marks each tap; it was added
+for the video. Apple uses the same iPhone size for iPhone Duo. The picture shown before playing is the frame at 5 seconds.
+The files are in App Store Connect and too large for git, so `store/previews/` is ignored.
+
+| File | Size | App Store Connect slots |
+|---|---|---|
+| `previews/iphone.mp4` | 1920 x 886 | iPhone large, iPhone medium, iPhone Duo |
+| `previews/ipad-13.mp4` | 1600 x 1200 | iPad 13-inch |

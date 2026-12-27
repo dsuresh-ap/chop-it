@@ -86,4 +86,4 @@ The build appears under TestFlight after processing. For a later upload raise `M
 - If the privacy text changes, change `PRIVACY.md` and `PrivacyText.swift` together, with a new date.
 - Apps built with the iOS 27.1 SDK or later need iPhone Duo screenshots from April 2027. They are in `store/screenshots/iphone-duo-*`.
   Layout checked in the iPhone Duo simulator (iOS 27.1) on December 27, 2026, closed, half open and open. Not yet on a real one.
-  Build 1.0 (1) does not have the fix for the closed screen, where the home button covered an order in the customer rush.
+  Release build 1.0 (2) or later: build 1 lacks the fix for the closed screen, where the home button covered an order in the rush.
