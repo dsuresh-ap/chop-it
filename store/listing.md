@@ -9,7 +9,7 @@ Chop It: Calm Kids Cooking
 Cook a meal, feed a friend
 
 ## Promotional text
-Six meals to make by hand, and a hungry friend waiting for each one. No ads, no purchases, no accounts. Works offline.
+A calm cooking game to prep, cook, and serve!
 
 ## Description
 Pick a meal, choose what goes in it, and cook it step by step: wash, chop, stir, roll, bake and flip. Then feed it to a hungry bear, bunny or cat.
@@ -33,9 +33,6 @@ FOR PARENTS
 • Collects no data
 • Works without the internet
 • A parents' corner behind a grown-ups' question: difficulty, music, sounds, spoken words and an optional sleep time that ends play after a finished meal
-• Follows the Reduce Motion setting
-
-For iPad and iPhone. Spoken words are in English and start switched off.
 
 ## Keywords
 toddler,preschool,pizza,pancakes,chef,kitchen,soup,smoothie,food,pretend,play,offline,quiet,recipe
