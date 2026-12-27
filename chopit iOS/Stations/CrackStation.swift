@@ -1,7 +1,7 @@
 import SpriteKit
 
 /// Tap an egg: it wobbles to the bowl and cracks. Tap again: it opens.
-/// Dragging an egg to the bowl does both.
+/// Dragging an egg to the bowl does both. On medium and hard, bits of shell that fall in have to come out again.
 final class CrackStation: StationNode {
     var eggs = 2
 
@@ -12,9 +12,12 @@ final class CrackStation: StationNode {
     /// An egg over the bowl, cracked and ready to open.
     private var cracked: SKSpriteNode?
     private var opened = 0
+    /// Shell in the batter.
+    private var bits: [Draggable] = []
     private var isBusy = false
 
     override var surface: Surface { .tablecloth }
+    override var watcherSpot: (point: CGPoint, width: CGFloat)? { (CGPoint(x: -340, y: 60), 170) }
 
     override func begin() {
         let bowl = Art.sprite("tool_mixbowl", width: 480)
@@ -30,7 +33,7 @@ final class CrackStation: StationNode {
         for i in 0..<eggs { addEgg(i) }
     }
 
-    override var hintPoint: CGPoint? { isBusy ? nil : cracked?.position ?? waiting.first?.home }
+    override var hintPoint: CGPoint? { isBusy ? nil : cracked?.position ?? bits.first?.home ?? waiting.first?.home }
 
     /// Once an egg is over the bowl, a tap anywhere opens it.
     override func tapped(at point: CGPoint) { open() }
@@ -103,7 +106,8 @@ final class CrackStation: StationNode {
         addChild(shells)
         shells.fadeInSoftly(0.3)
 
-        let shellSpot = CGPoint(x: 428, y: -110 - CGFloat(opened) * 105)
+        let shellSpot = CGPoint(x: 428, y: -110 + CGFloat(eggs - 2) * 52 - CGFloat(opened) * 105)
+        let bitSpot = level.dropsShell(egg: opened) ? bowlCentre + CGPoint(x: -side * 95, y: 60 - row * 110) : nil
         opened += 1
         after(0.4) { [weak self] in
             guard let self else { return }
@@ -113,8 +117,41 @@ final class CrackStation: StationNode {
             shells.glide(to: shellSpot, scale: 0.72, duration: 0.7) { [weak self] in
                 guard let self else { return }
                 isBusy = false
-                if waiting.isEmpty { finish() }
+                finishIfClean()
             }
+            if let bitSpot { dropBit(at: bitSpot) }
+        }
+    }
+
+    private func finishIfClean() {
+        if waiting.isEmpty, bits.isEmpty, cracked == nil, !isBusy { finish() }
+    }
+
+    private func dropBit(at spot: CGPoint) {
+        let node = Art.sprite("tool_eggshell", width: 72)
+        node.zPosition = 12
+        node.zRotation = spot.x * 0.02
+        let bit = add(Draggable(node, home: spot, radius: 80), label: "Shell")
+        node.fadeInSoftly(0.4)
+        bit.onTap = { [weak self, weak bit] in
+            if let bit { self?.takeOut(bit) }
+        }
+        bit.onDrop = { [weak self, weak bit] point in
+            guard let self, let bit, point.distance(to: bowlCentre) > 200 else { return false }
+            takeOut(bit)
+            return true
+        }
+        bits.append(bit)
+    }
+
+    private func takeOut(_ bit: Draggable) {
+        remove(bit)
+        bits.removeAll { $0 === bit }
+        context.sound.play(.pick)
+        bit.node.zPosition = 32
+        bit.node.glide(to: CGPoint(x: 428, y: 90), duration: 0.5) { [weak self, weak bit] in
+            bit?.node.fadeOutAndRemove(0.3)
+            self?.finishIfClean()
         }
     }
 }

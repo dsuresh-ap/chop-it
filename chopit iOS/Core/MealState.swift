@@ -8,6 +8,9 @@ import UIKit
 /// chosen     | Choose                             | Wash, Chop, Stir, Top, Blend, Stack, DishNode
 /// toppings   | Top                                | DishNode (Bake, Serve)
 /// isBaked    | Bake                               | DishNode (Serve)
+/// peeled     | Peel                               | Chop
+/// hasSyrup   | Cover                              | DishNode (Top, Serve)
+/// hasCheese  | Cover                              | DishNode (Bake, Serve)
 final class MealState {
     struct Topping {
         var food: Food
@@ -17,11 +20,21 @@ final class MealState {
     }
 
     let recipe: Recipe
+    /// Fixed when the meal starts, so changing the setting never changes a meal half way.
+    let level: Difficulty
     var chosen: [Food] = []
     var toppings: [Topping] = []
     var isBaked = false
+    var peeled: Set<Food> = []
+    var hasSyrup = false
+    var hasCheese = false
 
-    init(recipe: Recipe) { self.recipe = recipe }
+    init(recipe: Recipe, level: Difficulty = .easy) {
+        self.recipe = recipe
+        self.level = level
+    }
+
+    var steps: [Step] { recipe.steps(level) }
 
     var mixColor: UIColor { .blend(chosen.map(\.color)) }
 }

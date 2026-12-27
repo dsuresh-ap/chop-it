@@ -33,7 +33,7 @@ the size rules below are design judgement, to be checked by watching real childr
 | Pizza | choose 2 toppings → chop → roll dough (sauce goes on by itself) → add toppings → bake → serve |
 | Sandwich | choose 3 fillings → chop → stack → serve |
 | Smoothie | choose 2 fruits → chop → blend → serve |
-| Pancakes | crack eggs → stir batter → pour and flip → add toppings → serve |
+| Pancakes | crack eggs → stir batter → pour and flip → maple syrup → add toppings → serve |
 
 ### Mini games
 
@@ -48,14 +48,59 @@ the size rules below are design judgement, to be checked by watching real childr
 | Top | drag pieces onto the food | tap a piece in the tray | after 4 pieces the next object (oven or friend) appears to tap; moves on by itself at 10 |
 | Bake | drag the pizza into the oven | one tap puts it in | about 5 s glow, then one tap takes it out |
 | Flip | drag the batter jug over the pan, then the spatula to the pancake | tap the jug, then the spatula (or the pan both times) | 3 pancakes cooked |
+| Syrup | move the bottle over the pancakes | each tap covers one place | the top pancake is covered |
 | Blend | drag fruit in | tap fruit, then tap the button | 3 presses, about 1.3 s each, no holding |
 | Stack | drag fillings onto the bread | tap a filling | all fillings on, lid goes on |
 | Serve | drag a spoonful to the friend | tap anywhere on the dish or friend | 4 bites |
 
+### Difficulty
+Easy is the game described above, and the default. Medium and hard are for older children and break rule 1 on purpose:
+there are wrong choices and things to time. They keep the rest. There is still no fail state: a wrong pick gets a small
+shake, burnt food is made again, and every step can still be finished by tapping. All the numbers are in
+`Core/Difficulty.swift`. A meal keeps the level it started with.
+
+| Station | Medium | Hard |
+|---|---|---|
+| Choose | the friend's card shows which foods to pick | one food is crossed out (an allergy) and one place is free: anything but that. The card goes blank after 4 s; tap it to look again |
+| Wash | two taps for each spot of mud | three taps, and it has to be really clean |
+| Peel (soup, salad, sandwich, smoothie) | three strokes for each food with a skin | five strokes |
+| Chop | four cuts, the knife swings and must be near the dashed line | five cuts, faster and closer |
+| Measure (soup, pancakes, smoothie) | pour, and stop at the green line; too much is tipped out | faster, a thinner line, and flour as well as milk for pancakes |
+| Stir | six rounds, one change of direction, shown by an arrow | eight rounds, three changes |
+| Simmer (soup) | not there | turn the flame up and down to stay in the green for 8 s |
+| Season (soup) | herbs as on the card, then the friend tastes | salt and herbs, and the card goes blank. Too much makes a hot face, and water takes it out |
+| Crack | three eggs, shell falls in once and has to come out | four eggs, shell every time |
+| Roll | up and down, then side to side | the same twice |
+| Top | five toppings from the card | eight, one after the other as on the card |
+| Syrup (pancakes) | five places to cover (three on easy) | seven |
+| Grate (pizza) | five places to cover with cheese | eight |
+| Bake | burns after 6 s | burns after 3.5 s |
+| Flip | burns after 5 s | four pancakes, burns after 3 s, both sides need watching |
+| Blend | four presses, only while the marker is in the green | five presses, faster and narrower |
+| Stack | fillings in the order on the card | the card goes blank after 4 s |
+| Serve | no change: the meal is always a calm ending | no change |
+
+**Customer rush.** On medium and hard a bell stands on the home counter. Friends sit down and order at the same time:
+tap a dish on the menu to cook it, tap it again when it is ready to hand it over. Medium has five friends, two at a
+time, with one dish each. Hard has eight, three at a time, with up to two dishes each, and a dish burns after 8 s.
+Nobody ever gives up and leaves.
+
+With Reduce Motion on, nothing swings, so the knife and the blender only ask for more cuts and presses.
+
+The level is set with the chef's hats on the home screen (two taps, like the home button, so a small hand does not
+change it by accident) or in the parents' corner.
+
+### The watching friend
+The friend the meal is for is there from the first step: on the counter, or on a small shelf when the tools are seen
+from above. The friend blinks, breathes, leans towards the cooking, and is delighted when a step is done or when
+tapped. Steps where a friend already has a part (serving, seasoning, the rush, and every step with an order card) have
+no second one. Each station says where with `watcherSpot`.
+
 ### Calm rules (these are requirements)
-1. No fail state, no timers the child can see, no "wrong" sound or buzzer.
+1. No fail state, no timers the child can see, no "wrong" sound or buzzer. On easy, no wrong answers and nothing to time.
 2. Nothing flashes. Nothing moves faster than it needs to; default movement 0.35 to 0.6 s, ease in and out.
-3. At most one idle thing moves at a time. Backgrounds never animate.
+3. Friends breathe, blink, and tilt their head now and then, all small and slow (`GuestNode`). Apart from them, at most
+   one idle thing moves at a time. Backgrounds never animate.
 4. Muted, warm palette. No pure white, pure black, or fully saturated colour.
 5. Sounds are short, soft, synthesised wood and water tones. Music is one slow kalimba tune at 69 bpm, quieter than
    the effects, ducked while a word is spoken. The kitchen radio on the home screen turns it on and off.
@@ -63,11 +108,11 @@ the size rules below are design judgement, to be checked by watching real childr
 7. Touch targets at least 150 scene units (about 78 pt on iPhone, 150 pt on iPad, both landscape). The home button is exempt on purpose.
 8. No text the child must read. Food names may be spoken, one word at a time.
 9. The home button is small, in a corner, and needs two taps so it is not hit by accident.
-10. Reduce Motion replaces slides and hints with fades.
+10. Reduce Motion replaces slides and hints with fades. Friends then only blink.
 
 ### Parents' corner
 Behind a gate that needs reading ("Type the numbers: four, nine, two", random each time; a voice asks the child
-to fetch a grown-up). Contains music on/off, sound on/off, spoken
+to fetch a grown-up). Contains the difficulty, music on/off, sound on/off, spoken
 words on/off, an optional gentle ending ("after 10 or 20 minutes, the kitchen goes to sleep once
 the meal is finished"), a tip about Guided Access, the privacy policy text and credits. No outbound links.
 
@@ -95,8 +140,8 @@ Considered and left out:
 ```
 chopit iOS/
   App/         AppDelegate, SceneDelegate, GameViewController
-  Core/        Food, Recipe, MealState, Palette, Settings, Slicing   (no SpriteKit where possible)
-  Engine/      StationNode (base), KitchenScene, Backdrop, Art, Draggable, DishNode, SoundPlayer, Speaker
+  Core/        Food, Recipe, MealState, Difficulty, Palette, Settings, Slicing   (no SpriteKit where possible)
+  Engine/      StationNode (base), KitchenScene, Backdrop, Art, Draggable, DishNode, GuestNode, OrderCard, SoundPlayer, Speaker
   Stations/    one file per mini game
   Home/        home screen and the sleeping kitchen
   Parents/     gate and settings (SwiftUI)

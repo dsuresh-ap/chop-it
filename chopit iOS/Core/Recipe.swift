@@ -4,20 +4,31 @@ import Foundation
 enum Step: Hashable {
     case choose(from: [Food], count: Int)
     case wash
+    case peel
     case chop
+    case measure([Pourable])
     case stir(Vessel)
+    case simmer
+    case season
     case crack(eggs: Int)
     case roll
     /// `options` nil means "use the foods the child chose earlier".
     case top(options: [Food]?)
+    case grate
     case bake
     case flip(count: Int)
+    case syrup
     case blend
     case stack
     case serve
+    /// Not part of a meal: several friends order at once.
+    case rush
 }
 
 enum Vessel: String { case pot, bowl, batter }
+
+/// Something that is measured in the jug.
+enum Pourable: String { case water, milk, flour }
 
 enum DishKind: String { case soup, salad, pizza, sandwich, smoothie, pancakes }
 
@@ -29,26 +40,31 @@ enum Recipe: String, CaseIterable {
     var cardArt: String { "card_\(rawValue)" }
     var dish: DishKind { DishKind(rawValue: rawValue)! }
 
-    var steps: [Step] {
+    func steps(_ level: Difficulty) -> [Step] {
+        let isPlain = level == .easy
+        let peel: [Step] = isPlain ? [] : [.peel]
         switch self {
         case .soup:
-            [.choose(from: [.carrot, .potato, .tomato, .mushroom, .broccoli, .pepper], count: 3),
-             .wash, .chop, .stir(.pot), .serve]
+            return [.choose(from: [.carrot, .potato, .tomato, .mushroom, .broccoli, .pepper], count: 3), .wash]
+                + peel + [.chop]
+                + (level.measures ? [.measure([.water])] : []) + [.stir(.pot)]
+                + (level.simmers ? [.simmer] : []) + (isPlain ? [] : [.season]) + [.serve]
         case .pizza:
-            [.choose(from: [.tomato, .mushroom, .pepper, .broccoli, .cheese], count: 2),
-             .chop, .roll, .top(options: nil), .bake, .serve]
+            return [.choose(from: [.tomato, .mushroom, .pepper, .broccoli, .cheese], count: 2),
+                    .chop, .roll, .top(options: nil)] + (isPlain ? [] : [.grate]) + [.bake, .serve]
         case .salad:
-            [.choose(from: [.strawberry, .banana, .apple, .orange, .blueberry, .kiwi], count: 3),
-             .wash, .chop, .stir(.bowl), .serve]
+            return [.choose(from: [.strawberry, .banana, .apple, .orange, .blueberry, .kiwi], count: 3), .wash]
+                + peel + [.chop, .stir(.bowl), .serve]
         case .sandwich:
-            [.choose(from: [.tomato, .cucumber, .cheese, .lettuce, .carrot], count: 3),
-             .chop, .stack, .serve]
+            return [.choose(from: [.tomato, .cucumber, .cheese, .lettuce, .carrot], count: 3)]
+                + peel + [.chop, .stack, .serve]
         case .pancakes:
-            [.crack(eggs: 2), .stir(.batter), .flip(count: 3),
-             .top(options: [.blueberry, .strawberry, .banana]), .serve]
+            let dry: [Step] = level.measures ? [.measure(level == .hard ? [.flour, .milk] : [.milk])] : []
+            return dry + [.crack(eggs: level.eggs), .stir(.batter), .flip(count: level.pancakes), .syrup,
+                          .top(options: [.blueberry, .strawberry, .banana]), .serve]
         case .smoothie:
-            [.choose(from: [.strawberry, .banana, .blueberry, .kiwi, .orange], count: 2),
-             .chop, .blend, .serve]
+            return [.choose(from: [.strawberry, .banana, .blueberry, .kiwi, .orange], count: 2)]
+                + peel + [.chop] + (level.measures ? [.measure([.milk])] : []) + [.blend, .serve]
         }
     }
 }

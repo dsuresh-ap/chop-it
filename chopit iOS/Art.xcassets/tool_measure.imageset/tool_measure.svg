@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="360" viewBox="0 0 320 360">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6E1DF"/><stop offset="1" stop-color="#A9C3C9"/></linearGradient></defs>
+  <ellipse cx="146" cy="346" rx="118" ry="12" fill="#5B4A42" opacity="0.1"/>
+  <path d="M244 92H270Q306 92 306 130V220Q306 260 268 260H242" fill="none" stroke="#A9C3C9" stroke-width="22" stroke-linecap="round" opacity="0.85"/>
+  <path d="M10 14Q34 22 40 46V318Q40 344 66 344H224Q250 344 250 318V24Q250 14 240 14Z" fill="url(#g)" opacity="0.22"/>
+  <path d="M10 14Q34 22 40 46V318Q40 344 66 344H224Q250 344 250 318V24" fill="none" stroke="#A9C3C9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10 14H244" fill="none" stroke="#BFD2D6" stroke-width="13" stroke-linecap="round"/>
+  <path d="M64 90H96" stroke="#7F9BA1" stroke-width="6" stroke-linecap="round" opacity="0.8"/><path d="M64 126H84" stroke="#7F9BA1" stroke-width="6" stroke-linecap="round" opacity="0.8"/><path d="M64 162H96" stroke="#7F9BA1" stroke-width="6" stroke-linecap="round" opacity="0.8"/><path d="M64 198H84" stroke="#7F9BA1" stroke-width="6" stroke-linecap="round" opacity="0.8"/><path d="M64 234H96" stroke="#7F9BA1" stroke-width="6" stroke-linecap="round" opacity="0.8"/><path d="M64 270H84" stroke="#7F9BA1" stroke-width="6" stroke-linecap="round" opacity="0.8"/><path d="M64 306H96" stroke="#7F9BA1" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  <path d="M230 50V280" stroke="#FAF4E8" stroke-width="9" stroke-linecap="round" opacity="0.6"/>
+</svg>

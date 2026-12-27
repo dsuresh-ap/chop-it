@@ -6,13 +6,15 @@ import Testing
 struct KitchenTests {
     @Test(arguments: Recipe.allCases)
     func everyMealEndsByServing(_ recipe: Recipe) {
-        #expect(recipe.steps.last == .serve)
-        #expect(recipe.steps.filter { $0 == .serve }.count == 1)
+        for level in Difficulty.allCases {
+            #expect(recipe.steps(level).last == .serve)
+            #expect(recipe.steps(level).filter { $0 == .serve }.count == 1)
+        }
     }
 
     @Test(arguments: Recipe.allCases)
     func choicesFitTheScreenAndLeaveARealChoice(_ recipe: Recipe) {
-        for case let .choose(foods, count) in recipe.steps {
+        for case let .choose(foods, count) in recipe.steps(.easy) {
             #expect(foods.count <= 6)
             #expect(foods.count > count)
             #expect(Set(foods).count == foods.count)
@@ -41,6 +43,9 @@ struct KitchenTests {
         let settings = Settings(store: store)
         #expect(settings.music && settings.sounds && settings.words)
         #expect(settings.sleepMinutes == 0)
+        #expect(settings.difficulty == .easy)
+        settings.difficulty = .hard
+        #expect(Settings(store: store).difficulty == .hard)
         settings.music = false
         #expect(!Settings(store: store).music)
     }
@@ -61,10 +66,13 @@ struct KitchenTests {
     static let otherArt = [
         "tool_hand", "tool_home", "tool_board", "tool_knife", "tool_basket", "tool_tap", "tool_mud", "tool_spoon",
         "tool_pot", "tool_mixbowl", "tool_egg", "tool_egg_cracked", "tool_eggshell", "tool_yolk", "tool_rollingpin", "tool_dough",
-        "tool_oven", "tool_pan", "tool_blender", "tool_spatula", "tool_jug", "tool_radio", "tool_parents", "tool_moon",
+        "tool_oven", "tool_pan", "tool_blender", "tool_spatula", "tool_jug", "tool_radio", "tool_parents", "tool_moon", "tool_hat",
+        "tool_syrup", "tool_peeler", "tool_grater", "tool_measure", "tool_milk", "tool_flour", "tool_salt", "tool_herbs",
+        "tool_bell", "tool_flame", "dish_syrup",
         "dish_bowl", "dish_plate", "dish_glass", "dish_pizza_raw", "dish_pizza_baked", "dish_pancakes",
         "dish_pancake_raw", "dish_pancake_cooked", "dish_bread_bottom", "dish_bread_top",
-        "guest_bear_happy", "guest_bear_open", "guest_bear_asleep", "guest_bunny_happy", "guest_bunny_open",
-        "guest_cat_happy", "guest_cat_open",
+        "guest_bear_body", "guest_bear_happy", "guest_bear_open", "guest_bear_blink", "guest_bear_asleep",
+        "guest_bunny_body", "guest_bunny_happy", "guest_bunny_open", "guest_bunny_blink",
+        "guest_cat_body", "guest_cat_happy", "guest_cat_open", "guest_cat_blink",
     ]
 }

@@ -54,8 +54,14 @@ final class DishNode: SKNode {
         case .pizza:
             contents.addChild(Art.sprite(meal.isBaked ? "dish_pizza_baked" : "dish_pizza_raw", width: diameter * 0.86))
             addToppings(size: 0.19)
+            if meal.hasCheese { addCheese() }
         case .pancakes:
             contents.addChild(Art.sprite("dish_pancakes", width: diameter * 0.74))
+            if meal.hasSyrup {
+                let syrup = Art.sprite("dish_syrup", width: diameter * 0.74)
+                syrup.zPosition = 0.1
+                contents.addChild(syrup)
+            }
             addToppings(size: 0.17)
         case .sandwich:
             contents.addChild(Self.sandwich(fillings: meal.chosen, width: diameter * 0.66, withLid: true))
@@ -100,6 +106,25 @@ final class DishNode: SKNode {
             piece.zPosition = 0.2 + CGFloat(i) * 0.01
             contents.addChild(piece)
         }
+    }
+
+    private func addCheese() {
+        for i in 0..<46 {
+            let shred = Self.cheeseShred(length: diameter * 0.06, melted: meal.isBaked)
+            let angle = CGFloat(i) * 2.39996, distance = toppingRadius * 0.98 * sqrt((CGFloat(i) + 0.5) / 46)
+            shred.position = CGPoint(x: cos(angle), y: sin(angle)) * distance
+            shred.zRotation = angle * 2.3
+            shred.zPosition = 0.5
+            contents.addChild(shred)
+        }
+    }
+
+    /// Also used by CoverStation.
+    static func cheeseShred(length: CGFloat, melted: Bool = false) -> SKShapeNode {
+        let shred = SKShapeNode(rectOf: CGSize(width: length, height: length * 0.3), cornerRadius: length * 0.15)
+        shred.fillColor = melted ? UIColor(hex: 0xE3BC6A) : UIColor(hex: 0xF3DFA6)
+        shred.strokeColor = .clear
+        return shred
     }
 
     /// Side view: bread, fillings, lid. The origin is the middle of the finished stack. Also used by StackStation.

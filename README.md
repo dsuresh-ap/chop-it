@@ -5,6 +5,10 @@ A calm cooking game for children aged 2 to 4, for iPad and iPhone. Free, offline
 Pick a meal, choose the ingredients, wash, chop, stir, bake, and feed a hungry friend. There are no scores,
 no timers and no wrong answers, and every step can be done by tapping.
 
+For older children, tap the chef's hats on the home screen to choose **medium** or **hard**: friends order what they
+want, the knife needs aiming, food can burn, and there is peeling, measuring, grating and seasoning. Ring the bell on
+the counter for a **customer rush**. What changes in each game: [docs/PLAN.md](docs/PLAN.md#difficulty).
+
 | | |
 |---|---|
 | ![Six meals on kitchen shelves](docs/images/home.png) | ![Chopping a mushroom on a board](docs/images/chop.png) |

@@ -1,12 +1,13 @@
 import SpriteKit
 
 /// Pour batter from the jug into the pan. It cooks for a moment, then the spatula turns the pancake
-/// over and carries it to the plate.
+/// over and carries it to the plate. On medium and hard a pancake that waits too long burns and has to be
+/// made again; on hard the second side needs watching as well.
 final class FlipStation: StationNode {
     var count = 3
 
-    /// `pour` and `ready` wait for the child, the others play by themselves.
-    private enum Stage { case pour, pouring, cooking, ready, flipping }
+    /// `pour`, `ready` and `burnt` wait for the child, the others play by themselves.
+    private enum Stage { case pour, pouring, cooking, ready, burnt, flipping }
 
     private let hob = CGPoint(x: 110, y: -30)
     private let plateCentre = CGPoint(x: -335, y: -140)
@@ -39,8 +40,11 @@ final class FlipStation: StationNode {
     private var stacked = 0
     /// A tap that came a little early is remembered.
     private var wantsFlip = false
+    /// The pancake in the pan lies on its second side.
+    private var isTurned = false
 
     override var surface: Surface { .tablecloth }
+    override var watcherSpot: (point: CGPoint, width: CGFloat)? { (CGPoint(x: 410, y: -345), 170) }
 
     override func begin() {
         addShadow(under: hob, size: CGSize(width: 450, height: 450), cornerRadius: 225)
@@ -61,7 +65,7 @@ final class FlipStation: StationNode {
     override var hintPoint: CGPoint? {
         switch stage {
         case .pour: jugHome
-        case .ready: spatulaHome
+        case .ready, .burnt: spatulaHome
         case .pouring, .cooking, .flipping: nil
         }
     }
@@ -73,7 +77,7 @@ final class FlipStation: StationNode {
 
     /// Pushing the pancake turns it too. Only when it is ready: the finger may still be there from pouring.
     override func rubbed(from: CGPoint, to: CGPoint) {
-        if stage == .ready, isOverPan(to) { flip() }
+        if stage == .ready || stage == .burnt, isOverPan(to) { useSpatula() }
     }
 
     private func isOverPan(_ point: CGPoint) -> Bool { point.distance(to: hob) < 230 }
@@ -122,6 +126,7 @@ final class FlipStation: StationNode {
     private func waitForBatter() {
         stage = .pour
         wantsFlip = false
+        isTurned = false
         add(jug, label: "Batter")
     }
 
@@ -175,7 +180,15 @@ final class FlipStation: StationNode {
         after(1.6) { [weak self] in
             guard let self else { return }
             stage = .ready
-            if wantsFlip { flip() } else { spatula.node.nudge() }
+            if wantsFlip { return flip() }
+            spatula.node.nudge()
+            guard let patience = level.pancakePatience else { return }
+            context.sound.play(.sizzle)
+            startBrowning(pancake, radius: 143, patience: patience) { [weak self] in
+                guard let self else { return }
+                stage = .burnt
+                puffSmoke(at: hob)
+            }
         }
     }
 
@@ -183,8 +196,11 @@ final class FlipStation: StationNode {
 
     private func useSpatula() {
         switch stage {
-        case .ready: flip()
-        case .cooking: wantsFlip = true
+        case .ready: if isTurned { lift() } else { flip() }
+        case .burnt: throwAway()
+        case .cooking:
+            // Where timing matters, a tap that comes early does not count.
+            if level.pancakePatience == nil { wantsFlip = true } else { refuse(spatula.node) }
         case .pour: jug.node.nudge()        // batter first
         case .pouring, .flipping: break
         }
@@ -192,17 +208,54 @@ final class FlipStation: StationNode {
 
     private func flip() {
         guard stage == .ready else { return }
-        stage = .flipping
-        remove(spatula)
-        context.sound.play(.pick)
-        slideSpatulaUnder(pancake)
+        slideIn()
         after(0.55) { [weak self] in self?.turnOver() }
         after(1.5) { [weak self] in self?.context.sound.play(.sizzle) }
+        if level.cooksBothSides {
+            after(1.6) { [weak self] in
+                self?.putSpatulaBack()
+                self?.isTurned = true
+                self?.cook()
+            }
+            return
+        }
         after(2.4) { [weak self] in
             guard let self else { return }
             slideSpatulaUnder(pancake)
         }
         after(2.95) { [weak self] in self?.serve() }
+    }
+
+    private func slideIn() {
+        stage = .flipping
+        stopBrowning()
+        remove(spatula)
+        context.sound.play(.pick)
+        slideSpatulaUnder(pancake)
+    }
+
+    /// The second side is done too.
+    private func lift() {
+        slideIn()
+        after(0.55) { [weak self] in self?.serve() }
+    }
+
+    /// Burnt: it leaves the pan, and there is batter for another.
+    private func throwAway() {
+        slideIn()
+        after(0.55) { [weak self] in
+            guard let self else { return }
+            pancake.fadeOutAndRemove(0.5)
+            putSpatulaBack()
+            waitForBatter()
+        }
+    }
+
+    private func putSpatulaBack() {
+        spatula.node.zPosition = 45
+        turn(spatula.node, to: 0)
+        spatula.node.glide(to: spatulaHome, duration: 0.6)
+        add(spatula, label: "Spatula")
     }
 
     private func turnOver() {
@@ -211,6 +264,7 @@ final class FlipStation: StationNode {
         cooked.zPosition = 1
 
         if Motion.isReduced {
+            node.children.dropFirst().forEach { $0.fadeOutAndRemove() }       // what browned while it waited
             node.addChild(cooked)
             cooked.fadeInSoftly(0.8)
             return

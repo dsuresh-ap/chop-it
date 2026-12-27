@@ -42,14 +42,17 @@ Sizes are the viewBox. Stations rely on these names, sizes and anchors.
 | `piece_<id>` | 160x160 | One cut piece seen from above: round slice for carrot, tomato, cucumber, banana, kiwi, orange; mushroom-shaped slice; pepper ring; cube for potato; small floret; torn leaf; square of cheese; heart-like strawberry half; apple wedge; two blueberries |
 | ids | | tomato carrot potato mushroom pepper broccoli cucumber lettuce cheese strawberry banana apple orange blueberry kiwi |
 | `card_<meal>` | 400x320 | Home picture: the finished meal, inviting, no frame. Meals: soup pizza salad sandwich pancakes smoothie |
-| `guest_bear_happy`, `_open`, `_asleep` | 400x420 | Head, shoulders and paws, facing the child, cut flat at the bottom. `open` has the mouth wide open for food. All moods line up exactly. Mouth centre at (200, 215) |
-| `guest_bunny_happy`, `_open` | 400x420 | Same rules, same mouth centre |
-| `guest_cat_happy`, `_open` | 400x420 | Same rules, same mouth centre |
+| `guest_bear_body` | 400x420 | Shoulders and paws only, facing the child, cut flat at the bottom |
+| `guest_bear_happy`, `_open`, `_blink` | 400x420 | Head and ears only, lying exactly over the body, so that `GuestNode` can move the two apart. `open` has the mouth wide open for food, `blink` is `happy` with the eyes shut. All moods line up exactly. Mouth centre at (200, 215) |
+| `guest_bear_asleep` | 400x420 | The whole bear with its eyes shut, for bedtime |
+| `guest_bunny_body`, `_happy`, `_open`, `_blink` | 400x420 | Same rules, same mouth centre |
+| `guest_cat_body`, `_happy`, `_open`, `_blink` | 400x420 | Same rules, same mouth centre |
 | `tool_hand` | 160x200 | Cream mitten-like hand pointing up with one finger. Fingertip at (64, 10) |
 | `tool_home` | 120x120 | Small house on a cream circle |
 | `tool_radio` | 200x160 | Little rounded wooden radio |
 | `tool_parents` | 120x120 | Two quiet grown-up and child silhouettes on a cream circle, low contrast |
 | `tool_moon` | 160x160 | Sleepy crescent moon |
+| `tool_hat` | 140x130 | Chef's hat with a tomato band. One, two or three of them show the difficulty |
 | `tool_board` | 640x400 | Wooden chopping board from above |
 | `tool_knife` | 120x260 | Child-safe wooden knife, vertical, handle at the top, rounded blade tip at the bottom |
 | `tool_basket` | 420x260 | Woven basket, front view, open at the top |
@@ -69,6 +72,16 @@ Sizes are the viewBox. Stations rely on these names, sizes and anchors.
 | `tool_spatula` | 120x360 | Vertical, blade at the bottom, blade centre at (60, 300) |
 | `tool_jug` | 320x220 | Batter jug from above, empty: opening of radius 82 centred at (165, 110), handle to the left, spout to the right with its tip at (300, 110) |
 | `tool_blender` | 360x600 | Jug on a base with a big round button at (180, 510) radius 42. Jug inside from (75, 70) to (285, 390), very light and see-through |
+| `tool_syrup` | 140x300 | Maple syrup bottle, vertical, nozzle at the bottom with its tip at (62, 296) |
+| `tool_peeler` | 120x260 | Vegetable peeler, vertical, blade across the bottom at y 233 |
+| `tool_grater` | 200x240 | Flat grater with a block of cheese on it |
+| `tool_measure` | 320x360 | See-through measuring jug, front view. Inside from (46, 40) to (244, 338) |
+| `tool_milk` | 160x260 | Carton of milk, front view |
+| `tool_flour` | 180x260 | Bag of flour, front view |
+| `tool_salt`, `tool_herbs` | 120x190 | Shakers, holes at the top |
+| `tool_bell` | 160x130 | Brass counter bell. Opens the customer rush |
+| `tool_flame` | 120x140 | Soft cooking flame |
+| `dish_syrup` | 400x400 | Maple syrup that lies exactly over `dish_pancakes` |
 | `dish_bowl` | 400x400 | Bowl from above, inside radius 165 |
 | `dish_plate` | 400x400 | Plate from above |
 | `dish_glass` | 300x500 | Front view, see-through (fill opacity at most 0.25) with a rim, drink area from (45, 125) to (255, 435), straw |
