@@ -61,7 +61,7 @@ struct KitchenTests {
     static let otherArt = [
         "tool_hand", "tool_home", "tool_board", "tool_knife", "tool_basket", "tool_tap", "tool_mud", "tool_spoon",
         "tool_pot", "tool_mixbowl", "tool_egg", "tool_egg_cracked", "tool_eggshell", "tool_yolk", "tool_rollingpin", "tool_dough",
-        "tool_oven", "tool_pan", "tool_blender", "tool_spatula", "tool_radio", "tool_parents", "tool_moon",
+        "tool_oven", "tool_pan", "tool_blender", "tool_spatula", "tool_jug", "tool_radio", "tool_parents", "tool_moon",
         "dish_bowl", "dish_plate", "dish_glass", "dish_pizza_raw", "dish_pizza_baked", "dish_pancakes",
         "dish_pancake_raw", "dish_pancake_cooked", "dish_bread_bottom", "dish_bread_top",
         "guest_bear_happy", "guest_bear_open", "guest_bear_asleep", "guest_bunny_happy", "guest_bunny_open",

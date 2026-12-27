@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">
+  <defs>
+    <linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DB8F80"/><stop offset="0.5" stop-color="#C9675A"/><stop offset="1" stop-color="#AB574C"/></linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9897A"/><stop offset="1" stop-color="#A9554A"/></linearGradient>
+    <radialGradient id="i" cx="0.34" cy="0.28" r="0.85"><stop offset="0" stop-color="#D9C8AE"/><stop offset="0.5" stop-color="#E9DCC6"/><stop offset="1" stop-color="#F3EADA"/></radialGradient>
+  </defs>
+  <rect x="10" y="88" width="90" height="44" rx="22" fill="url(#h)"/>
+  <rect x="22" y="95" width="52" height="8" rx="4" fill="#FAF4E8" opacity="0.4"/>
+  <path d="M206 17C240 34 272 78 304 95Q318 110 304 125C272 142 240 186 206 203Z" fill="#B95F53"/>
+  <circle cx="165" cy="110" r="101" fill="url(#o)"/>
+  <path d="M262.6 136.1A101 101 0 0 1 93.6 181.4A110 110 0 0 0 262.6 136.1Z" fill="#7F3B34" opacity="0.25"/>
+  <path d="M73 98A93 93 0 0 1 150 18.2" fill="none" stroke="#FAF4E8" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+  <path d="M212 44C238 62 266 94 296 104Q303 110 296 116C266 126 238 158 212 176Z" fill="#E9DCC6"/>
+  <circle cx="165" cy="110" r="82" fill="url(#i)"/>
+  <path d="M94 151A82 82 0 0 1 206 39A93 93 0 0 0 94 151Z" fill="#A98F6C" opacity="0.35"/>
+</svg>
