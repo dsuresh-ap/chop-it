@@ -132,9 +132,8 @@ policy, slicing outside texture atlases, exact-size SVG rasterising, shared touc
 list with placeholders, a debug shortcut to any step, iOS 18 minimum, kitchen-coloured launch screen, privacy manifest,
 random gate digits, app icon, deferred screen-edge gestures, `.gitignore`.
 
-Not adopted: deleting the template's tvOS and macOS targets (left for the owner to decide), and cutting the first
-release to three meals (all six share the same steps).
+Not adopted: cutting the first release to three meals (all six share the same steps).
 
-Changed after owner feedback: background music added.
+Changed after owner feedback: background music added, and the template's empty tvOS and macOS targets removed.
 
 **First real test:** ten minutes of watching the children play once the first version runs.
