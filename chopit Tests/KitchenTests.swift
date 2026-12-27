@@ -50,6 +50,24 @@ struct KitchenTests {
         #expect(!Settings(store: store).music)
     }
 
+    /// iPad 13-inch, iPad mini upright, iPhone Pro Max, iPhone Pro, and the inner screen of iPhone Duo.
+    @Test(arguments: [(1376, 1032, 0), (744, 1133, 0), (956, 440, 62), (874, 402, 62), (951, 669, 0)] as [(CGFloat, CGFloat, CGFloat)])
+    func playAreaStaysInTheMiddle(_ width: CGFloat, _ height: CGFloat, _ inset: CGFloat) {
+        let fit = KitchenScene.fit(in: CGSize(width: width, height: height), leftInset: inset)
+        #expect(fit.shift == 0)
+        #expect(abs(fit.scale - min(width / 1024, height / 768)) < 0.0001)
+    }
+
+    /// The outer screen of iPhone Duo: the play area keeps clear of the camera, and still fits.
+    @Test func playAreaLeavesRoomForTheCamera() {
+        let fit = KitchenScene.fit(in: CGSize(width: 678, height: 466), leftInset: 84)
+        let left = 678 / 2 + fit.shift - 512 * fit.scale
+        #expect(abs(left - 84) < 0.01)
+        #expect(left + 1024 * fit.scale < 678.01)
+        #expect(768 * fit.scale <= 466)
+        #expect(150 * fit.scale >= 78)      // the smallest touch target, calm rule 7
+    }
+
     @Test func everySoundIsInTheApp() {
         for sound in Sound.allCases {
             #expect(Bundle.main.url(forResource: "sfx_\(sound.rawValue)", withExtension: "m4a") != nil, "\(sound)")

@@ -69,3 +69,7 @@ Upload in number order. All are landscape PNG without transparency.
 | `screenshots/ipad-13` | 2752 x 2064 | iPad 13-inch |
 | `screenshots/iphone-large` | 2868 x 1320 | iPhone, large display |
 | `screenshots/iphone-medium` | 2622 x 1206 | iPhone, medium display (the large set, scaled down) |
+| `screenshots/iphone-duo-outer` | 2034 x 1398 | iPhone Duo, outer display |
+| `screenshots/iphone-duo-inner` | 2853 x 2007 | iPhone Duo, inner display |
+
+Both iPhone Duo sizes share one slot, which takes 10. Upload all seven inner ones, then `1-home`, `2-chop` and `7-rush` from outer.
