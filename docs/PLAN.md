@@ -33,7 +33,7 @@ the size rules below are design judgement, to be checked by watching real childr
 | Pizza | choose 2 toppings → chop → roll dough (sauce goes on by itself) → add toppings → bake → serve |
 | Sandwich | choose 3 fillings → chop → stack → serve |
 | Smoothie | choose 2 fruits → chop → blend → serve |
-| Pancakes | crack eggs → stir batter → flip → add toppings → serve |
+| Pancakes | crack eggs → stir batter → pour and flip → add toppings → serve |
 
 ### Mini games
 
@@ -47,7 +47,7 @@ the size rules below are design judgement, to be checked by watching real childr
 | Roll | push the rolling pin | tap the dough | dough is round |
 | Top | drag pieces onto the food | tap a piece in the tray | after 4 pieces the next object (oven or friend) appears to tap; moves on by itself at 10 |
 | Bake | drag the pizza into the oven | one tap puts it in | about 5 s glow, then one tap takes it out |
-| Flip | drag the pancake up | tap the pancake | 3 pancakes cooked |
+| Flip | drag the batter jug over the pan, then the spatula to the pancake | tap the jug, then the spatula (or the pan both times) | 3 pancakes cooked |
 | Blend | drag fruit in | tap fruit, then tap the button | 3 presses, about 1.3 s each, no holding |
 | Stack | drag fillings onto the bread | tap a filling | all fillings on, lid goes on |
 | Serve | drag a spoonful to the friend | tap anywhere on the dish or friend | 4 bites |

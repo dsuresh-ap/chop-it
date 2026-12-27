@@ -66,7 +66,8 @@ Sizes are the viewBox. Stations rely on these names, sizes and anchors.
 | `tool_dough` | 400x400 | Lumpy ball of dough from above |
 | `tool_oven` | 560x520 | Front view, large door window from (90, 150) to (470, 420), dark warm inside |
 | `tool_pan` | 620x460 | Frying pan from above, cooking circle radius 200 centred at (230, 230), handle to the right |
-| `tool_spatula` | 120x360 | Vertical, blade at the bottom |
+| `tool_spatula` | 120x360 | Vertical, blade at the bottom, blade centre at (60, 300) |
+| `tool_jug` | 320x220 | Batter jug from above, empty: opening of radius 82 centred at (165, 110), handle to the left, spout to the right with its tip at (300, 110) |
 | `tool_blender` | 360x600 | Jug on a base with a big round button at (180, 510) radius 42. Jug inside from (75, 70) to (285, 390), very light and see-through |
 | `dish_bowl` | 400x400 | Bowl from above, inside radius 165 |
 | `dish_plate` | 400x400 | Plate from above |
