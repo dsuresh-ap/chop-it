@@ -44,11 +44,23 @@ final class KitchenScene: SKScene {
 
     private func layout() {
         guard size.width > 1, size.height > 1 else { return }
-        let scale = min(size.width / StationNode.area.width, size.height / StationNode.area.height)
-        world.setScale(scale)
-        Art.pixelsPerUnit = scale * (view?.traitCollection.displayScale ?? 2)
-        homeButton.position = CGPoint(x: -size.width / 2 + safeInsets.left + 40, y: size.height / 2 - safeInsets.top - 40)
+        let fit = Self.fit(in: size, leftInset: safeInsets.left)
+        world.setScale(fit.scale)
+        world.position.x = fit.shift
+        Art.pixelsPerUnit = fit.scale * (view?.traitCollection.displayScale ?? 2)
+        // Beside the camera, or under it when the camera has a strip of its own.
+        let corner = fit.shift > 0 ? CGPoint(x: safeInsets.left / 2, y: safeInsets.left + 20) : CGPoint(x: safeInsets.left + 40, y: 40)
+        homeButton.position = CGPoint(x: -size.width / 2 + corner.x, y: size.height / 2 - safeInsets.top - corner.y)
         homeButton.setScale(min(1, 52 / 84))
+    }
+
+    /// The play area sits in the middle, and the wall at its sides is wide enough for the camera and the home button.
+    /// The outer screen of iPhone Duo has almost no wall, so there the play area moves aside and leaves them a strip.
+    static func fit(in size: CGSize, leftInset: CGFloat) -> (scale: CGFloat, shift: CGFloat) {
+        let area = StationNode.area
+        let scale = min((size.width - leftInset) / area.width, size.height / area.height)
+        let wall = (size.width - area.width * scale) / 2
+        return (scale, max(0, leftInset - wall))
     }
 
     // MARK: Flow

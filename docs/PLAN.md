@@ -150,7 +150,8 @@ chopit iOS/
 
 - **Canvas:** the scene is `.resizeFill` with one `world` node scaled to fit a centred 1024 x 768 area, origin in the
   middle; wider or taller windows just show more wall and counter. Stations only lay out inside that area, so every
-  device and iPad window size works and resizing never restarts a step. iPhone is landscape only.
+  device and iPad window size works and resizing never restarts a step. iPhone is landscape only, but an open iPhone Duo
+  turns it upright like an iPad. On its closed screen the area moves aside to leave the camera and home button a strip.
 - **`StationNode`** is the base class: `begin()`, `tapped(at:)`, `rubbed(from:to:)`, `hintPoint`, `finish()`,
   plus shared `Draggable`s. It routes every touch, ignores extra fingers on a held item, treats a wobbly tap as a tap,
   owns idle hints and guarantees `finish()` fires once.
