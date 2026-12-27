@@ -28,13 +28,14 @@ ROOM TO GROW
 When easy gets too easy, tap the chef's hats. On medium and hard, friends order what they want, the knife needs aiming, food can burn, and there is peeling, measuring, grating and seasoning. Ring the bell for a customer rush.
 
 FOR PARENTS
-• No ads, no purchases, no accounts and no links out of the game
+• No ads, no purchases and no accounts
+• No links in the game itself, only in the parents' corner
 • Collects no data
 • Works without the internet
 • A parents' corner behind a grown-ups' question: difficulty, music, sounds, spoken words and an optional sleep time that ends play after a finished meal
 • Follows the Reduce Motion setting
 
-For iPad and iPhone. Spoken words are in English.
+For iPad and iPhone. Spoken words are in English and start switched off.
 
 ## Keywords
 toddler,preschool,pizza,pancakes,chef,kitchen,soup,smoothie,food,pretend,play,offline,quiet,recipe
@@ -55,7 +56,7 @@ How to play: tap any meal on the home screen, then tap the food or tool shown. I
 
 Difficulty: tap the chef's hats on the home screen once to wake them, then tap the second or third hat. A bell then appears on the counter and opens the customer rush, where friends order several dishes at once.
 
-Parents' corner: tap the two-person icon at the bottom left. The parental gate asks the adult to type three numbers written as words. It holds the settings, the full privacy policy and the credits. There are no links or purchases anywhere in the app.
+Parents' corner: tap the two-person icon at the bottom left. The parental gate asks the adult to type three numbers written as words. It holds the settings, the full privacy policy and the credits. Its only two links open the project's GitHub page (the privacy policy and the issue tracker) and can be reached only after passing the gate. There are no purchases anywhere in the app.
 
 Age range: the app calls the Declared Age Range API at launch only when requiredRegulatoryFeatures contains declaredAgeRangeRequired. The result is discarded. It is not used, stored or sent, and the game is the same for every age.
 

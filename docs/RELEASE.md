@@ -6,7 +6,7 @@ The listing text is in [store/listing.md](../store/listing.md), the pictures in 
 ## Legal and policy
 | Topic | State |
 |---|---|
-| Kids category ([guideline 1.3](https://developer.apple.com/app-store/review/guidelines/)) | No links, purchases, ads, analytics or third-party code. The parents' corner is behind a gate. |
+| Kids category ([guideline 1.3](https://developer.apple.com/app-store/review/guidelines/)) | No purchases, ads, analytics or third-party code. The only links are in the parents' corner, behind a gate. |
 | Privacy policy (5.1.1, 5.1.4) | In the app, in the parents' corner, and in `PRIVACY.md`. Change both together. |
 | Children's privacy laws (such as COPPA and GDPR) | The app sends nothing anywhere, so nobody receives a child's data. Look again before adding networking or any SDK. |
 | Privacy manifest | `PrivacyInfo.xcprivacy`: no tracking, no data, `UserDefaults` for the app's own settings. |

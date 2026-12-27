@@ -41,7 +41,7 @@ struct KitchenTests {
         let store = try #require(UserDefaults(suiteName: "KitchenTests"))
         store.removePersistentDomain(forName: "KitchenTests")
         let settings = Settings(store: store)
-        #expect(settings.music && settings.sounds && settings.words)
+        #expect(settings.music && settings.sounds && !settings.words)
         #expect(settings.sleepMinutes == 0)
         #expect(settings.difficulty == .easy)
         settings.difficulty = .hard
