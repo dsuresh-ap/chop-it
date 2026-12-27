@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="460" viewBox="0 0 620 460">
+  <defs>
+    <linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E8580"/><stop offset="0.5" stop-color="#756C67"/><stop offset="1" stop-color="#5F5752"/></linearGradient>
+    <radialGradient id="i" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#7B726C"/><stop offset="0.5" stop-color="#877D77"/><stop offset="1" stop-color="#958B84"/></radialGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3A673"/><stop offset="0.5" stop-color="#B78955"/><stop offset="1" stop-color="#94683F"/></linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A79E98"/><stop offset="1" stop-color="#7A716B"/></linearGradient>
+  </defs>
+  <path d="M430 204H480V256H430Z" fill="url(#m)"/>
+  <path d="M466 206Q466 198 476 198C520 200 550 190 584 190Q612 192 612 230Q612 268 584 270C550 270 520 260 476 262Q466 262 466 254Z" fill="url(#h)"/>
+  <path d="M480 206C520 208 552 198 584 198C596 199 602 206 603 214C560 208 520 216 480 216Q474 211 480 206Z" fill="#F0D3A6" opacity="0.5"/>
+  <circle cx="586" cy="230" r="9" fill="#6F4B30" opacity="0.8"/>
+  <circle cx="230" cy="230" r="222" fill="url(#o)"/>
+  <path d="M21.2 193.2A212 212 0 0 1 302.5 30.8" fill="none" stroke="#FAF4E8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+  <circle cx="230" cy="230" r="200" fill="url(#i)"/>
+  <path d="M56.8 330.0A200 200 0 0 1 330.0 56.8A220 220 0 0 0 56.8 330.0Z" fill="#5B4A42" opacity="0.28"/>
+  <path d="M417.9 161.6A200 200 0 0 1 161.6 417.9A216 216 0 0 0 417.9 161.6Z" fill="#D9CEC4" opacity="0.28"/>
+  <circle cx="232" cy="233" r="160" fill="none" stroke="#6B625D" stroke-width="2.5" opacity="0.35"/>
+</svg>

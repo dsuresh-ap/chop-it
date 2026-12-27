@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+<defs>
+<linearGradient id="g1" x1="0.2" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#F1DDA6"/><stop offset="1" stop-color="#E6C982"/></linearGradient>
+</defs>
+<rect x="6" y="8" width="148" height="146" rx="18" fill="#C9A256"/>
+<rect x="6" y="6" width="146" height="138" rx="18" fill="url(#g1)"/>
+<ellipse cx="48" cy="50" rx="18" ry="17.1" fill="#CBA55A"/>
+<ellipse cx="49.8" cy="52.3" rx="15.1" ry="14.4" fill="#DAB769"/>
+<ellipse cx="108" cy="40" rx="11" ry="10.4" fill="#CBA55A"/>
+<ellipse cx="109.1" cy="41.4" rx="9.2" ry="8.8" fill="#DAB769"/>
+<ellipse cx="108" cy="98" rx="20" ry="19" fill="#CBA55A"/>
+<ellipse cx="110" cy="100.6" rx="16.8" ry="16" fill="#DAB769"/>
+<ellipse cx="46" cy="108" rx="11" ry="10.4" fill="#CBA55A"/>
+<ellipse cx="47.1" cy="109.4" rx="9.2" ry="8.8" fill="#DAB769"/>
+<ellipse cx="78" cy="78" rx="6" ry="5.7" fill="#CBA55A"/>
+<ellipse cx="78.6" cy="78.8" rx="5" ry="4.8" fill="#DAB769"/>
+<ellipse cx="132" cy="68" rx="5" ry="4.8" fill="#CBA55A"/>
+<ellipse cx="132.5" cy="68.7" rx="4.2" ry="4" fill="#DAB769"/>
+</svg>

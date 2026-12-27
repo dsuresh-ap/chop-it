@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="110" viewBox="0 0 400 110">
+  <defs>
+    <linearGradient id="k" x1="0" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="#D9A968"/><stop offset="0.5" stop-color="#C08B4C"/><stop offset="1" stop-color="#A06D38"/></linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8EBCF"/><stop offset="1" stop-color="#EAD2A2"/></linearGradient>
+  </defs>
+  <path d="M8 84C4 34 70 4 200 4C330 4 396 34 392 84Q391 96 376 96H24Q9 96 8 84Z" fill="url(#k)"/>
+  <path d="M392 84C396 60 380 40 350 26C366 60 240 84 60 88Q24 90 9 88Q12 96 24 96H376Q391 96 392 84Z" fill="#8C5A2C" opacity="0.18"/>
+  <path d="M34 54C52 30 110 16 176 14C120 26 82 38 60 58C46 70 24 68 34 54Z" fill="#F6DDAE" opacity="0.6"/>
+  <path d="M12 82Q100 74 200 78T388 82Q396 106 372 106H28Q4 106 12 82Z" fill="url(#m)"/>
+  <ellipse cx="140" cy="38" rx="7" ry="3.8" fill="#F6E3BC" opacity="0.95" transform="rotate(-14 140 38)"/>
+  <ellipse cx="190" cy="28" rx="7" ry="3.8" fill="#F6E3BC" opacity="0.95" transform="rotate(6 190 28)"/>
+  <ellipse cx="236" cy="42" rx="7" ry="3.8" fill="#F6E3BC" opacity="0.95" transform="rotate(-8 236 42)"/>
+  <ellipse cx="286" cy="34" rx="7" ry="3.8" fill="#F6E3BC" opacity="0.95" transform="rotate(16 286 34)"/>
+  <ellipse cx="214" cy="60" rx="7" ry="3.8" fill="#F6E3BC" opacity="0.95" transform="rotate(4 214 60)"/>
+  <ellipse cx="162" cy="60" rx="7" ry="3.8" fill="#F6E3BC" opacity="0.95" transform="rotate(-10 162 60)"/>
+  <ellipse cx="270" cy="62" rx="7" ry="3.8" fill="#F6E3BC" opacity="0.95" transform="rotate(10 270 62)"/>
+  <ellipse cx="322" cy="54" rx="7" ry="3.8" fill="#F6E3BC" opacity="0.95" transform="rotate(24 322 54)"/>
+  <ellipse cx="108" cy="56" rx="7" ry="3.8" fill="#F6E3BC" opacity="0.95" transform="rotate(-20 108 56)"/>
+  <ellipse cx="60" cy="93" rx="7" ry="1.8" fill="#CFAF7C" opacity="0.55"/>
+  <ellipse cx="120" cy="90" rx="5" ry="1.8" fill="#CFAF7C" opacity="0.55"/>
+  <ellipse cx="178" cy="95" rx="8" ry="1.8" fill="#CFAF7C" opacity="0.55"/>
+  <ellipse cx="240" cy="90" rx="5" ry="1.8" fill="#CFAF7C" opacity="0.55"/>
+  <ellipse cx="300" cy="95" rx="7" ry="1.8" fill="#CFAF7C" opacity="0.55"/>
+  <ellipse cx="346" cy="91" rx="5" ry="1.8" fill="#CFAF7C" opacity="0.55"/>
+</svg>

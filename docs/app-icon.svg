@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+    <radialGradient id="fur" cx="0.36" cy="0.25" r="0.85"><stop offset="0" stop-color="#C99B73"/><stop offset="0.5" stop-color="#B98760"/><stop offset="1" stop-color="#A3734F"/></radialGradient>
+    <radialGradient id="ear" cx="0.36" cy="0.28" r="0.8"><stop offset="0" stop-color="#C1916A"/><stop offset="1" stop-color="#A3734F"/></radialGradient>
+    <radialGradient id="inn" cx="0.36" cy="0.28" r="0.8"><stop offset="0" stop-color="#E3B196"/><stop offset="1" stop-color="#D09A80"/></radialGradient>
+    <radialGradient id="muz" cx="0.4" cy="0.25" r="0.8"><stop offset="0" stop-color="#F6E8CF"/><stop offset="1" stop-color="#E8CFA9"/></radialGradient>
+    <radialGradient id="bod" cx="0.4" cy="0.1" r="0.9"><stop offset="0" stop-color="#B98760"/><stop offset="1" stop-color="#97694A"/></radialGradient>
+    <linearGradient id="bib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9DB388"/><stop offset="1" stop-color="#7F976B"/></linearGradient>
+    <radialGradient id="nose" cx="0.35" cy="0.25" r="0.7"><stop offset="0" stop-color="#7A6156"/><stop offset="1" stop-color="#5B4A42"/></radialGradient>
+    <radialGradient id="paw" cx="0.35" cy="0.2" r="0.85"><stop offset="0" stop-color="#CB9D76"/><stop offset="1" stop-color="#B07F5A"/></radialGradient>
+  
+<radialGradient id="g1" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#E9B581"/><stop offset="1" stop-color="#DC9C60"/></radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9BC98"/><stop offset="1" stop-color="#8FA77A"/></linearGradient>
+<linearGradient id="hat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF4E8"/><stop offset="1" stop-color="#EADFCB"/></linearGradient></defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<g transform="translate(82 290) scale(2.15)"><circle cx="86" cy="66" r="50" fill="url(#ear)"/>
+  <circle cx="92" cy="72" r="29" fill="url(#inn)"/>
+  <circle cx="314" cy="66" r="50" fill="url(#ear)"/>
+  <circle cx="308" cy="72" r="29" fill="url(#inn)"/>
+  <path d="M36.2 61.6A50 50 0 0 1 98.9 17.7A62.5 62.5 0 0 0 36.2 61.6Z" fill="#E5C39F" opacity="0.55"/>
+  <path d="M267.0 48.9A50 50 0 0 1 331.1 19.0A62.5 62.5 0 0 0 267.0 48.9Z" fill="#E5C39F" opacity="0.45"/>
+  <path d="M200 38C292 38 350 98 354 180C358 262 296 306 200 306C104 306 42 262 46 180C50 98 108 38 200 38Z" fill="url(#fur)"/>
+  <path d="M354 180C358 262 296 306 200 306C164 306 133 300 108 288C200 304 318 284 354 180Z" fill="#8E6041" opacity="0.28"/>
+  <path d="M66 140C78 92 118 60 168 52C126 70 94 98 80 142C76 154 62 154 66 140Z" fill="#F0D5B4" opacity="0.3"/>
+  <ellipse cx="96" cy="214" rx="25" ry="18" fill="#D27A6C" opacity="0.34"/><ellipse cx="304" cy="214" rx="25" ry="18" fill="#D27A6C" opacity="0.34"/>
+  <ellipse cx="200" cy="218" rx="74" ry="57" fill="url(#muz)"/>
+  <path d="M180 164Q200 156 220 164C228 170 218 188 200 188C182 188 172 170 180 164Z" fill="url(#nose)"/>
+  <ellipse cx="193" cy="168" rx="7" ry="3.6" fill="#FAF4E8" opacity="0.5" transform="rotate(-8 193 168)"/>
+  <ellipse cx="134" cy="168" rx="11" ry="12.32" fill="#5B4A42"/><circle cx="130.48" cy="163.38" r="3.52" fill="#FAF4E8"/><ellipse cx="266" cy="168" rx="11" ry="12.32" fill="#5B4A42"/><circle cx="262.48" cy="163.38" r="3.52" fill="#FAF4E8"/>
+  <path d="M200 188V206M166 203C170 225 194 225 200 206C206 225 230 225 234 203" fill="none" stroke="#5B4A42" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M330 452Q512 372 694 452Q676 486 660 480Q512 420 364 480Q348 486 330 452Z" fill="#5B4A42" opacity="0.13"/>
+<g transform="translate(0 44)"><path d="M330 300C250 300 206 246 226 186C240 140 292 118 334 134C352 76 420 44 486 52C530 34 620 40 664 100C722 84 792 118 800 184C808 248 762 298 694 300L684 372H340Z" fill="url(#hat)"/>
+<path d="M694 300L684 372H560C640 384 668 340 676 262C704 258 730 236 736 204C756 250 740 292 694 300Z" fill="#D9C8AE" opacity="0.6"/>
+<path d="M420 210V300M512 190V300M604 210V300" fill="none" stroke="#D9C8AE" stroke-width="14" stroke-linecap="round"/>
+<path d="M334 338Q512 296 690 338L684 412Q512 372 340 412Z" fill="#A9C3C9"/>
+<path d="M264 186C276 158 302 146 326 154" fill="none" stroke="#FAF4E8" stroke-width="16" stroke-linecap="round"/>
+
+</g>
+</svg>

@@ -18,10 +18,7 @@
         {
           "target": "chopit iOS",
           "inclusions": [
-            "Actions.sks",
             "Assets.xcassets",
-            "GameScene.sks",
-            "GameScene.swift",
           ],
         }, {
           "target": "chopit tvOS",
@@ -70,12 +67,14 @@
         },
       ],
     },
+    { "kind": "folder", "path": "chopit Tests", "target-membership": [ "chopit Tests" ] },
     { "kind": "folder", "path": "chopit macOS", "target-membership": [ "chopit macOS" ] },
     {
       "kind": "group",
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/chopit.app", "id": "1A6E356B30E08E8A0047EC64", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/chopit Tests.xctest", "id": "1A6E35A130E08E8A0047EC64", "type": "wrapper.cfbundle", "index": false },
         { "path": "<PRODUCTS>/chopit.app", "id": "1A6E357C30E08E8A0047EC64", "type": "wrapper.application", "index": false },
         { "path": "<PRODUCTS>/chopit.app", "id": "1A6E358C30E08E8A0047EC64", "type": "wrapper.application", "index": false },
       ],
@@ -100,12 +99,14 @@
         "DEVELOPMENT_TEAM": "7V795ZVY5R",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "chopit iOS/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Chop It",
+        "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.kids-games",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UIMainStoryboardFile": "Main",
         "INFOPLIST_KEY_UIStatusBarHidden": "YES",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
-        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
-        "IPHONEOS_DEPLOYMENT_TARGET": "27.3",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "IPHONEOS_DEPLOYMENT_TARGET": "18.0",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",
@@ -122,6 +123,32 @@
         "SWIFT_VERSION": "5.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
         "VALIDATE_PRODUCT[config=Release]": "YES",
+      },
+    }, {
+      "name": "chopit Tests",
+      "id": "1A6E35A030E08E8A0047EC64",
+      "product": "id:1A6E35A130E08E8A0047EC64",
+      "product-type": "bundle.unit-test",
+      "dependencies": [
+        "chopit iOS",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "BUNDLE_LOADER": "$(TEST_HOST)",
+        "CODE_SIGN_STYLE": "Automatic",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "IPHONEOS_DEPLOYMENT_TARGET": "18.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.dhananjaysuresh.chopit.tests",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SDKROOT": "iphoneos",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/chopit.app/chopit",
       },
     }, {
       "name": "chopit tvOS",

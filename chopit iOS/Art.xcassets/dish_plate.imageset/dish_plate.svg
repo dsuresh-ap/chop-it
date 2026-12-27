@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF4E8"/><stop offset="0.5" stop-color="#F0E4D0"/><stop offset="1" stop-color="#DCCAAC"/></linearGradient>
+    <radialGradient id="i" cx="0.32" cy="0.26" r="0.85"><stop offset="0" stop-color="#EADDC6"/><stop offset="0.5" stop-color="#F3E9D8"/><stop offset="1" stop-color="#F8F1E3"/></radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="194" fill="#CDB893"/>
+  <circle cx="199" cy="198.5" r="192" fill="url(#o)"/>
+  <circle cx="200" cy="200" r="174" fill="none" stroke="#A9C3C9" stroke-width="9" opacity="0.85"/>
+  <circle cx="200" cy="200" r="163" fill="none" stroke="#A9C3C9" stroke-width="2.5" opacity="0.7"/>
+  <path d="M20.3 151.9A186 186 0 0 1 232.3 16.8" fill="none" stroke="#FAF4E8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="200" cy="200" r="140" fill="url(#i)"/>
+  <path d="M78.8 270.0A140 140 0 0 1 270.0 78.8A151.2 151.2 0 0 0 78.8 270.0Z" fill="#A98F6C" opacity="0.3"/>
+  <path d="M331.6 152.1A140 140 0 0 1 152.1 331.6A147 147 0 0 0 331.6 152.1Z" fill="#FAF4E8" opacity="0.8"/>
+</svg>

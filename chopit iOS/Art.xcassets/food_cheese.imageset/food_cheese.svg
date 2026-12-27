@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+<defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#E6C67C"/><stop offset="1" stop-color="#D9B567"/></linearGradient>
+<linearGradient id="g2" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F3E1AF"/><stop offset="1" stop-color="#EACF8E"/></linearGradient>
+</defs>
+<polygon points="26,168 374,140 374,262 26,274" fill="#CDA75C" stroke="#CDA75C" stroke-width="24" stroke-linejoin="round"/>
+<polygon points="28,160 364,134 364,250 28,262" fill="url(#g1)" stroke="url(#g1)" stroke-width="22" stroke-linejoin="round"/>
+<polygon points="26,156 268,34 374,128" fill="url(#g2)" stroke="url(#g2)" stroke-width="24" stroke-linejoin="round"/>
+<path d="M30 164L370 138" fill="none" stroke="#F6E8C0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+<ellipse cx="232" cy="82" rx="30" ry="15" fill="#CDA75C" transform="rotate(-8 232 82)"/>
+<ellipse cx="234" cy="85" rx="25.2" ry="10.8" fill="#DDB969" transform="rotate(-8 234 85)"/>
+<ellipse cx="302" cy="108" rx="20" ry="10" fill="#CDA75C" transform="rotate(-6 302 108)"/>
+<ellipse cx="304" cy="111" rx="16.8" ry="7.2" fill="#DDB969" transform="rotate(-6 304 111)"/>
+<ellipse cx="166" cy="118" rx="20" ry="10" fill="#CDA75C" transform="rotate(-10 166 118)"/>
+<ellipse cx="168" cy="121" rx="16.8" ry="7.2" fill="#DDB969" transform="rotate(-10 168 121)"/>
+<ellipse cx="108" cy="216" rx="26" ry="25" fill="#BC954B"/>
+<ellipse cx="111.1" cy="219.5" rx="21.8" ry="20.5" fill="#CDA75C"/>
+<ellipse cx="206" cy="196" rx="17" ry="16" fill="#BC954B"/>
+<ellipse cx="208" cy="198.2" rx="14.3" ry="13.1" fill="#CDA75C"/>
+<ellipse cx="284" cy="218" rx="33" ry="32" fill="#BC954B"/>
+<ellipse cx="288" cy="222.5" rx="27.7" ry="26.2" fill="#CDA75C"/>
+<ellipse cx="190" cy="250" rx="12" ry="10" fill="#BC954B"/>
+<ellipse cx="191.4" cy="251.4" rx="10.1" ry="8.2" fill="#CDA75C"/>
+<ellipse cx="346" cy="176" rx="14" ry="14" fill="#BC954B"/>
+<ellipse cx="347.7" cy="178" rx="11.8" ry="11.5" fill="#CDA75C"/>
+</svg>
